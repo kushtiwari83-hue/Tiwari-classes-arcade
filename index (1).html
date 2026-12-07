@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>TIWARI CLASSES — NCERT Board Exam Learning Arcade (Classes 9 to 12)</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --surface: #0f172a;
+    --surface2: #1e293b;
+    --border: rgba(148, 163, 184, 0.2);
+    --cyan: #22d3ee;
+    --blue: #3b82f6;
+    --purple: #a855f7;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.14) 0%, transparent 45%),
+      radial-gradient(circle at 85% 85%, rgba(34, 211, 238, 0.14) 0%, transparent 45%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+    overflow-x: hidden;
+  }
+  .hidden { display: none !important; }
+  sub { font-size: 0.72em; vertical-align: baseline; position: relative; bottom: -0.22em; }
+  sup { font-size: 0.72em; vertical-align: baseline; position: relative; top: -0.42em; }
+
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(7, 11, 20, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px;
+  }
+  .hdr-inner {
+    max-width: 960px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; cursor: pointer; min-width: 0; }
+  .brand-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .brand-title { font-weight: 800; font-size: 14px; letter-spacing: 0.4px; color: var(--cyan); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-sub { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hdr-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .icon-btn {
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--text); border-radius: 10px; padding: 7px 10px;
+    font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .icon-btn:active { transform: scale(0.95); }
+
+  main { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 12px; }
+  .card {
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+
+  .class-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 5px; margin-bottom: 12px;
+  }
+  .class-btn {
+    border: none; background: transparent; color: var(--muted);
+    padding: 9px 4px; border-radius: 10px;
+    font-size: 12px; font-weight: 800; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .class-btn.active {
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(59, 130, 246, 0.35);
+  }
+
+  .student-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .avatar-box {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, #06b6d4, #6366f1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0; border: 2px solid rgba(255,255,255,0.2);
+  }
+  .rank-pill {
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #fbbf24; font-size: 11px; font-weight: 800;
+    padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .stat-tile {
+    background: rgba(7, 11, 20, 0.7);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 10px; padding: 8px 4px; text-align: center;
+  }
+  .stat-lbl { font-size: 9px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+  .stat-val { font-size: 16px; font-weight: 900; margin-top: 2px; }
+
+  .search-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .search-input {
+    flex: 1; background: rgba(15, 23, 42, 0.95);
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 12px; color: var(--text); font-size: 13px; outline: none;
+  }
+  .search-input:focus { border-color: var(--cyan); }
+  .ch-count {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 0 12px;
+    display: flex; align-items: center; font-size: 11px; font-weight: 800; color: var(--cyan);
+  }
+  .subject-tabs {
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .subject-tabs::-webkit-scrollbar { display: none; }
+  .subj-btn {
+    flex-shrink: 0; background: var(--surface); border: 1px solid var(--border);
+    color: var(--muted); padding: 9px 14px; border-radius: 12px;
+    font-size: 12px; font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .subj-btn.active {
+    background: rgba(34, 211, 238, 0.14);
+    border-color: var(--cyan);
+    color: #fff;
+  }
+
+  .chapters-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 10px;
+  }
+  .ch-card {
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 15px; padding: 13px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .ch-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .ch-tag {
+    font-size: 10px; font-weight: 800; color: var(--cyan);
+    background: rgba(34, 211, 238, 0.12); padding: 3px 8px; border-radius: 6px;
+    display: inline-block; margin-bottom: 4px;
+  }
+  .ch-title { font-size: 14px; font-weight: 800; line-height: 1.35; color: #f8fafc; }
+  .ch-topic { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.3; }
+  .ch-stars { font-size: 12px; flex-shrink: 0; }
+  .mode-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .m-btn {
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 4px; font-size: 11px; font-weight: 800;
+    cursor: pointer; text-align: center; color: #fff;
+    transition: transform 0.12s ease;
+  }
+  .m-btn:active { transform: scale(0.95); }
+  .m-sniper { background: rgba(6, 182, 212, 0.18); border-color: rgba(34, 211, 238, 0.45); color: #67e8f9; }
+  .m-boss { background: rgba(168, 85, 247, 0.18); border-color: rgba(168, 85, 247, 0.45); color: #d8b4fe; }
+  .m-swipe { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+
+  .arena-hdr {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .q-card {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(30, 41, 59, 0.92));
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    border-radius: 16px; padding: 14px; margin-bottom: 10px;
+  }
+  .q-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--cyan); font-weight: 800; margin-bottom: 6px; }
+  .q-text { font-size: 15px; font-weight: 700; line-height: 1.45; color: #fff; }
+
+  .sniper-wrap {
+    position: relative; width: 100%; height: 390px;
+    background: radial-gradient(circle at 50% 20%, #0f172a, #04070f);
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    border-radius: 16px; overflow: hidden; touch-action: manipulation;
+  }
+  .bubble {
+    position: absolute; width: 45%; min-height: 62px; padding: 8px 10px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98));
+    border: 2px solid var(--cyan);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 0 12px rgba(34, 211, 238, 0.2);
+    color: #fff; font-size: 12px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    line-height: 1.25; cursor: pointer; z-index: 5;
+  }
+  .bubble:active { transform: scale(0.94); }
+  .bubble.hit-ok { background: #059669 !important; border-color: #34d399 !important; }
+  .bubble.hit-bad { background: #e11d48 !important; border-color: #fb7185 !important; }
+
+  .hp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .hp-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+  .hp-bar { height: 9px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .hp-fill { height: 100%; transition: width 0.25s ease; }
+  .opt-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .opt-btn {
+    background: var(--surface); border: 1px solid var(--border);
+    color: #fff; padding: 13px 14px; border-radius: 13px;
+    text-align: left; font-size: 13px; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .opt-btn:active { transform: scale(0.98); }
+  .opt-btn.correct { background: rgba(16, 185, 129, 0.25); border-color: #10b981; }
+  .opt-btn.wrong { background: rgba(244, 63, 94, 0.25); border-color: #f43f5e; }
+
+  .swipe-card {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border: 2px solid rgba(16, 185, 129, 0.4);
+    border-radius: 18px; padding: 18px; text-align: center; margin-bottom: 12px;
+  }
+  .swipe-claim {
+    margin-top: 12px; padding: 12px; border-radius: 12px;
+    background: rgba(34, 211, 238, 0.12); border: 1px dashed rgba(34, 211, 238, 0.45);
+    font-size: 14px; font-weight: 800; color: #67e8f9;
+  }
+  .tf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tf-btn {
+    padding: 15px; border-radius: 14px; border: none;
+    font-size: 15px; font-weight: 900; color: #fff; cursor: pointer;
+  }
+
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(2, 6, 23, 0.88);
+    backdrop-filter: blur(6px); z-index: 60;
+    display: flex; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-box {
+    width: 100%; max-width: 430px; background: #0f172a;
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    border-radius: 20px; padding: 18px;
+    max-height: 90vh; overflow-y: auto;
+  }
+  .inp {
+    width: 100%; background: #070b14; border: 1px solid var(--border);
+    color: #fff; padding: 11px 12px; border-radius: 11px;
+    font-size: 14px; margin-top: 5px; margin-bottom: 12px; outline: none;
+  }
+  .primary-btn {
+    width: 100%; padding: 13px; border: none; border-radius: 12px;
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    color: #04101f; font-size: 14px; font-weight: 900; cursor: pointer;
+  }
+  .mistake-item {
+    background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.3);
+    border-radius: 10px; padding: 9px; margin-bottom: 7px; font-size: 12px;
+  }
+  footer {
+    text-align: center; padding: 14px 10px; font-size: 11px; color: var(--muted);
+    border-top: 1px solid var(--border); margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-inner">
+    <div class="brand" onclick="goHome()">
+      <div class="brand-logo">🎓</div>
+      <div style="min-width:0;">
+        <div class="brand-title">TIWARI CLASSES</div>
+        <div class="brand-sub">RK Patel Science School • Kadi, Gujarat</div>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button class="icon-btn" id="hdrClassBadge" onclick="openProfileModal()">Class 10 ✎</button>
+      <button class="icon-btn" id="soundToggle" onclick="toggleSound()">🔊</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="dashboardView">
+    <div class="class-bar" id="classBar">
+      <button class="class-btn" data-cls="9" onclick="selectClass('9')">Class 9</button>
+      <button class="class-btn active" data-cls="10" onclick="selectClass('10')">Class 10</button>
+      <button class="class-btn" data-cls="11" onclick="selectClass('11')">11th Sci</button>
+      <button class="class-btn" data-cls="12" onclick="selectClass('12')">12th Sci</button>
+    </div>
+
+    <div class="card">
+      <div class="student-top">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <div class="avatar-box" id="studentAvatar">🧑‍🎓</div>
+          <div style="min-width:0;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span id="dispName" style="font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Student Name</span>
+              <button class="icon-btn" style="padding:3px 8px;font-size:10px;color:var(--cyan);" onclick="openProfileModal()">Edit</button>
+            </div>
+            <div id="dispMeta" style="font-size:11px;color:var(--muted);margin-top:2px;">Class 10 • Roll / Batch: Not Set</div>
+          </div>
+        </div>
+        <div class="rank-pill" id="rankBadge">🌱 Novice</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-tile"><div class="stat-lbl">Total XP</div><div class="stat-val" id="statXP" style="color:#fbbf24;">0</div></div>
+        <div class="stat-tile"><div class="stat-lbl">Streak</div><div class="stat-val" id="statStreak" style="color:#fb923c;">1🔥</div></div>
+        <div class="stat-tile"><div class="stat-lbl">Stars</div><div class="stat-val" id="statStars" style="color:#fde047;">0⭐</div></div>
+        <div class="stat-tile"><div class="stat-lbl">Solved</div><div class="stat-val" id="statSolved" style="color:#34d399;">0</div></div>
+      </div>
+    </div>
+
+    <div class="search-row">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search chapter name or NCERT topic..." oninput="renderChapters()" />
+      <div class="ch-count" id="chCountBadge">0 Ch</div>
+    </div>
+
+    <div class="subject-tabs" id="subjectTabs"></div>
+    <div class="chapters-grid" id="chaptersGrid"></div>
+  </section>
+
+  <section id="arenaView" class="hidden">
+    <div class="arena-hdr">
+      <button class="icon-btn" onclick="abortGame()">← Back</button>
+      <div style="font-size:12px;font-weight:800;color:var(--cyan);" id="arenaTitle">Chapter</div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <span class="icon-btn" style="color:#fbbf24;" id="arenaScore">0 XP</span>
+        <button class="icon-btn" style="background:rgba(16,185,129,0.2);border-color:#10b981;color:#6ee7b7;" onclick="finishEarly()">Submit ✓</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta">
+        <span id="qProgress">Question 1 / 50</span>
+        <span id="qStatus">❤️❤️❤️❤️❤️</span>
+      </div>
+      <div class="q-text" id="qText">Loading question...</div>
+    </div>
+
+    <div id="sniperArena" class="hidden">
+      <div class="sniper-wrap" id="sniperCanvas"></div>
+      <div style="text-align:center;font-size:11px;color:var(--muted);margin-top:6px;">
+        Tap the correct falling answer bubble (~20s slow descent) before it hits the bottom!
+      </div>
+    </div>
+
+    <div id="bossArena" class="hidden">
+      <div class="hp-row">
+        <div class="hp-box">
+          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;">
+            <span>🛡️ Student Shield</span><span id="playerHpTxt">100%</span>
+          </div>
+          <div class="hp-bar"><div class="hp-fill" id="playerHpBar" style="width:100%;background:#10b981;"></div></div>
+        </div>
+        <div class="hp-box">
+          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;">
+            <span>🐉 Board Boss</span><span id="bossHpTxt">100%</span>
+          </div>
+          <div class="hp-bar"><div class="hp-fill" id="bossHpBar" style="width:100%;background:#a855f7;"></div></div>
+        </div>
+      </div>
+      <div class="opt-grid" id="bossOptions"></div>
+    </div>
+
+    <div id="swipeArena" class="hidden">
+      <div class="swipe-card">
+        <div style="font-size:11px;color:var(--amber);font-weight:800;" id="swipeTimer">⏱️ 20s</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">Proposed Answer / Statement:</div>
+        <div class="swipe-claim" id="swipeClaim">Statement</div>
+      </div>
+      <div class="tf-row">
+        <button class="tf-btn" style="background:linear-gradient(135deg,#e11d48,#be123c);" onclick="answerSwipe(false)">✕ FALSE</button>
+        <button class="tf-btn" style="background:linear-gradient(135deg,#10b981,#047857);" onclick="answerSwipe(true)">✓ TRUE</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="profileModal" class="modal-bg hidden">
+  <div class="modal-box">
+    <h3 style="font-size:17px;font-weight:900;color:var(--cyan);margin-bottom:4px;">Student Details</h3>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Scores sync live to TIWARI CLASSES & RK Patel Science School teacher dashboard.</p>
+    <label style="font-size:11px;font-weight:800;color:var(--muted);">STUDENT FULL NAME *</label>
+    <input type="text" id="inpName" class="inp" placeholder="e.g. Aarav Patel" />
+    <label style="font-size:11px;font-weight:800;color:var(--muted);">SELECT CLASS *</label>
+    <select id="inpClass" class="inp">
+      <option value="9">Class 9 (CBSE NCERT)</option>
+      <option value="10" selected>Class 10 (CBSE Board)</option>
+      <option value="11">Class 11 Science (CBSE NCERT)</option>
+      <option value="12">Class 12 Science (CBSE Board)</option>
+    </select>
+    <label style="font-size:11px;font-weight:800;color:var(--muted);">ROLL NO. / BATCH *</label>
+    <input type="text" id="inpRoll" class="inp" placeholder="e.g. Roll 14 / Morning Batch" />
+    <button class="primary-btn" onclick="saveProfile()">Start Learning Arcade 🚀</button>
+  </div>
+</div>
+
+<div id="summaryModal" class="modal-bg hidden">
+  <div class="modal-box">
+    <div style="text-align:center;margin-bottom:12px;">
+      <div style="font-size:38px;" id="sumEmoji">🏆</div>
+      <h3 style="font-size:18px;font-weight:900;margin-top:4px;" id="sumTitle">Round Complete!</h3>
+      <div style="font-size:12px;color:var(--cyan);font-weight:700;margin-top:3px;" id="syncStatus">Syncing score...</div>
+    </div>
+    <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px;">
+      <div class="stat-tile"><div class="stat-lbl">Score</div><div class="stat-val" id="sumScore" style="color:#fbbf24;">0</div></div>
+      <div class="stat-tile"><div class="stat-lbl">Accuracy</div><div class="stat-val" id="sumAcc" style="color:#34d399;">0%</div></div>
+      <div class="stat-tile"><div class="stat-lbl">Attempted</div><div class="stat-val" id="sumAtt" style="color:#38bdf8;">0/50</div></div>
+    </div>
+    <div id="mistakesBox" class="hidden" style="margin-bottom:12px;">
+      <div style="font-size:12px;font-weight:800;color:#fb7185;margin-bottom:6px;">📌 Mistake Review:</div>
+      <div id="mistakesList" style="max-height:150px;overflow-y:auto;"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <button class="icon-btn" style="padding:12px;background:rgba(16,185,129,0.18);border-color:#10b981;color:#6ee7b7;" onclick="shareWhatsApp()">📲 Share Score</button>
+      <button class="primary-btn" onclick="closeSummary()">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  TIWARI CLASSES • RK Patel Science School (Kadi, Gujarat) • NCERT Board Exam Learning Arcade (50-Q Marathon)
+</footer>
+
+<script>
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf7c31O8tPvheDrmx_2aZbNOlNwxE2a67CERh4jQs89bDe8kA/formResponse";
+const FORM_ENTRIES = {
+  name: "entry.653188613",
+  roll: "entry.126604195",
+  subject: "entry.1036229100",
+  chapter: "entry.605855115",
+  mode: "entry.157632327",
+  score: "entry.981370334",
+  accuracy: "entry.1375610600"
+};
+const QUESTIONS_PER_ROUND = 50;
+
+const CURRICULUM = {
+  "9": {
+    label: "Class 9",
+    subjects: {
+      "Science": [
+        { id: "9s1", ch: "Ch 1", title: "Matter in Our Surroundings", topic: "States of matter, evaporation, latent heat, Kelvin scale" },
+        { id: "9s2", ch: "Ch 2", title: "Is Matter Around Us Pure?", topic: "Solutions, suspensions, colloids, concentration, compounds" },
+        { id: "9s3", ch: "Ch 3", title: "Atoms and Molecules", topic: "Laws of chemical combination, atomic mass, chemical formulae" },
+        { id: "9s4", ch: "Ch 4", title: "Structure of the Atom", topic: "Thomson, Rutherford, Bohr models, valency, isotopes" },
+        { id: "9s5", ch: "Ch 5", title: "The Fundamental Unit of Life", topic: "Cell organelles, osmosis, mitosis & meiosis" },
+        { id: "9s6", ch: "Ch 6", title: "Tissues", topic: "Meristematic, permanent plant tissues, animal tissues" },
+        { id: "9s7", ch: "Ch 7", title: "Motion", topic: "Distance, displacement, velocity, acceleration, equations of motion" },
+        { id: "9s8", ch: "Ch 8", title: "Force and Laws of Motion", topic: "Inertia, Newton's three laws, momentum conservation" },
+        { id: "9s9", ch: "Ch 9", title: "Gravitation", topic: "Universal law, free fall, mass vs weight, Archimedes' principle" },
+        { id: "9s10", ch: "Ch 10", title: "Work and Energy", topic: "Work done, kinetic & potential energy, power, commercial unit" },
+        { id: "9s11", ch: "Ch 11", title: "Sound", topic: "Wave characteristics, speed of sound, echo, ultrasound" },
+        { id: "9s12", ch: "Ch 12", title: "Improvement in Food Resources", topic: "Crop variety, manure, fertilizers, irrigation, animal husbandry" }
+      ],
+      "Maths": [
+        { id: "9m1", ch: "Ch 1", title: "Number Systems", topic: "Irrational numbers, real numbers, laws of exponents" },
+        { id: "9m2", ch: "Ch 2", title: "Polynomials", topic: "Zeroes of polynomial, factor theorem, algebraic identities" },
+        { id: "9m3", ch: "Ch 3", title: "Coordinate Geometry", topic: "Cartesian plane, quadrants, plotting coordinates" },
+        { id: "9m4", ch: "Ch 4", title: "Linear Equations in Two Variables", topic: "ax + by + c = 0, solutions of linear equations" },
+        { id: "9m5", ch: "Ch 5", title: "Euclid's Geometry", topic: "Axioms, postulates, definitions" },
+        { id: "9m6", ch: "Ch 6", title: "Lines and Angles", topic: "Linear pair, vertically opposite, parallel lines & transversal" },
+        { id: "9m7", ch: "Ch 7", title: "Triangles", topic: "Congruence rules (SAS, ASA, SSS, RHS), isosceles properties" },
+        { id: "9m8", ch: "Ch 8", title: "Quadrilaterals", topic: "Parallelogram properties, Mid-point theorem" },
+        { id: "9m9", ch: "Ch 9", title: "Circles", topic: "Chords, perpendicular from centre, cyclic quadrilaterals" },
+        { id: "9m10", ch: "Ch 10", title: "Heron's Formula", topic: "Semi-perimeter and area of triangle" },
+        { id: "9m11", ch: "Ch 11", title: "Surface Areas and Volumes", topic: "Cone, sphere, hemisphere surface area & volume" },
+        { id: "9m12", ch: "Ch 12", title: "Statistics", topic: "Bar graphs, histograms, frequency polygons" }
+      ],
+      "Social Science": [
+        { id: "9ss1", ch: "Hist 1", title: "The French Revolution", topic: "1789 Bastille, Estates General, Reign of Terror" },
+        { id: "9ss2", ch: "Hist 2", title: "Socialism in Europe & Russian Revolution", topic: "Bolsheviks, Lenin, 1917 Revolution" },
+        { id: "9ss3", ch: "Hist 3", title: "Nazism and the Rise of Hitler", topic: "Weimar Republic, Treaty of Versailles, Nazi ideology" },
+        { id: "9ss4", ch: "Geo 1-2", title: "India: Size, Location & Physical Features", topic: "82°30'E meridian, Himalayas, Northern Plains, Plateau" },
+        { id: "9ss5", ch: "Geo 3-4", title: "Drainage & Climate", topic: "Himalayan vs Peninsular rivers, Monsoon mechanism" },
+        { id: "9ss6", ch: "Pol 1-3", title: "Democracy, Constitution & Electoral Politics", topic: "Constituent Assembly, Elections, Democratic rights" },
+        { id: "9ss7", ch: "Eco 1-4", title: "People as Resource, Poverty & Food Security", topic: "Human capital, poverty line, PDS & buffer stock" }
+      ],
+      "English": [
+        { id: "9e1", ch: "Beehive", title: "Beehive Prose & Poetry", topic: "The Fun They Had, Sound of Music, Road Not Taken, Wind" },
+        { id: "9e2", ch: "Moments", title: "Moments Supplementary Reader", topic: "The Lost Child, Toto, Iswaran, Happy Prince" },
+        { id: "9e3", ch: "Grammar", title: "Tenses, Modals & Reported Speech", topic: "Determiners, subject-verb concord, editing" }
+      ]
+    }
+  },
+  "10": {
+    label: "Class 10",
+    subjects: {
+      "Science": [
+        { id: "10s1", ch: "Ch 1", title: "Chemical Reactions and Equations", topic: "Balancing, combination, decomposition, displacement, redox" },
+        { id: "10s2", ch: "Ch 2", title: "Acids, Bases and Salts", topic: "pH scale, chlor-alkali, baking soda, washing soda, POP" },
+        { id: "10s3", ch: "Ch 3", title: "Metals and Non-metals", topic: "Reactivity series, ionic bonds, metallurgy, corrosion" },
+        { id: "10s4", ch: "Ch 4", title: "Carbon and its Compounds", topic: "Covalent bonding, homologous series, IUPAC, ethanol, ethanoic acid" },
+        { id: "10s5", ch: "Ch 5", title: "Life Processes", topic: "Nutrition, respiration, human heart, nephron excretion" },
+        { id: "10s6", ch: "Ch 6", title: "Control and Coordination", topic: "Neuron, reflex arc, human brain, plant & endocrine hormones" },
+        { id: "10s7", ch: "Ch 7", title: "How do Organisms Reproduce?", topic: "Asexual modes, flower reproduction, human reproductive system" },
+        { id: "10s8", ch: "Ch 8", title: "Heredity", topic: "Mendel's monohybrid & dihybrid crosses, sex determination" },
+        { id: "10s9", ch: "Ch 9", title: "Light – Reflection and Refraction", topic: "Mirror & lens formulae, magnification, refractive index, power" },
+        { id: "10s10", ch: "Ch 10", title: "The Human Eye and Colourful World", topic: "Myopia, hypermetropia, prism dispersion, scattering" },
+        { id: "10s11", ch: "Ch 11", title: "Electricity", topic: "Ohm's law, series/parallel resistors, Joule's heating, power" },
+        { id: "10s12", ch: "Ch 12", title: "Magnetic Effects of Electric Current", topic: "Right-hand thumb rule, solenoid, Fleming's left-hand rule, domestic circuits" },
+        { id: "10s13", ch: "Ch 13", title: "Our Environment", topic: "Food chains, 10% energy law, biological magnification, ozone" }
+      ],
+      "Maths": [
+        { id: "10m1", ch: "Ch 1", title: "Real Numbers", topic: "Fundamental Theorem of Arithmetic, HCF × LCM, irrationality" },
+        { id: "10m2", ch: "Ch 2", title: "Polynomials", topic: "Zeroes of quadratic polynomial, sum & product of zeroes" },
+        { id: "10m3", ch: "Ch 3", title: "Pair of Linear Equations", topic: "Consistency conditions, substitution & elimination" },
+        { id: "10m4", ch: "Ch 4", title: "Quadratic Equations", topic: "Quadratic formula, discriminant D = b² - 4ac, nature of roots" },
+        { id: "10m5", ch: "Ch 5", title: "Arithmetic Progressions", topic: "nth term an = a + (n-1)d, sum of n terms Sn" },
+        { id: "10m6", ch: "Ch 6", title: "Triangles", topic: "Thales Theorem (BPT), similarity criteria (AAA, SAS, SSS)" },
+        { id: "10m7", ch: "Ch 7", title: "Coordinate Geometry", topic: "Distance formula, section formula, mid-point" },
+        { id: "10m8", ch: "Ch 8", title: "Introduction to Trigonometry", topic: "Trigonometric ratios, standard angles, fundamental identities" },
+        { id: "10m9", ch: "Ch 9", title: "Applications of Trigonometry", topic: "Heights and distances, angles of elevation & depression" },
+        { id: "10m10", ch: "Ch 10", title: "Circles", topic: "Tangent perpendicular to radius, equal tangents from external point" },
+        { id: "10m11", ch: "Ch 11", title: "Areas Related to Circles", topic: "Area of sector and segment, arc length" },
+        { id: "10m12", ch: "Ch 12", title: "Surface Areas and Volumes", topic: "Combination of solids: cylinder, cone, hemisphere" },
+        { id: "10m13", ch: "Ch 13", title: "Statistics", topic: "Mean, median, mode of grouped data, empirical formula" },
+        { id: "10m14", ch: "Ch 14", title: "Probability", topic: "Classical probability, coins, dice, deck of 52 cards" }
+      ],
+      "Social Science": [
+        { id: "10ss1", ch: "Hist 1", title: "Rise of Nationalism in Europe", topic: "French Revolution, Mazzini, Unification of Italy & Germany" },
+        { id: "10ss2", ch: "Hist 2", title: "Nationalism in India", topic: "Non-Cooperation, Civil Disobedience, Dandi March, Poona Pact" },
+        { id: "10ss3", ch: "Hist 3-4", title: "Global World & Print Culture", topic: "Silk routes, Gutenberg press, print in India" },
+        { id: "10ss4", ch: "Geo 1-3", title: "Resources, Forests & Water", topic: "Alluvial & black soil, conservation, multi-purpose dams" },
+        { id: "10ss5", ch: "Geo 4-6", title: "Agriculture, Minerals & Manufacturing", topic: "Rabi/Kharif crops, iron & steel, IT industry" },
+        { id: "10ss6", ch: "Pol 1-4", title: "Power Sharing, Federalism, Parties & Outcomes", topic: "Belgium/Sri Lanka, 3 lists, political parties" },
+        { id: "10ss7", ch: "Eco 1-4", title: "Development, Sectors, Money & Globalisation", topic: "HDI, Primary/Secondary/Tertiary, RBI & SHGs, MNCs" }
+      ],
+      "English": [
+        { id: "10e1", ch: "First Flight", title: "First Flight Prose & Poetry", topic: "Letter to God, Nelson Mandela, Dust of Snow, Fire & Ice, Tiger in Zoo" },
+        { id: "10e2", ch: "Footprints", title: "Footprints Without Feet", topic: "Triumph of Surgery, Thief's Story, Footprints, Bholi" },
+        { id: "10e3", ch: "Grammar", title: "Board Grammar & Editing", topic: "Tenses, modals, determiners, reported speech" }
+      ]
+    }
+  },
+  "11": {
+    label: "11th Science",
+    subjects: {
+      "Physics": [
+        { id: "11p1", ch: "Ch 1-2", title: "Units, Measurements & Motion in Straight Line", topic: "Dimensional analysis, significant figures, kinematics" },
+        { id: "11p2", ch: "Ch 3-4", title: "Motion in a Plane & Laws of Motion", topic: "Vectors, projectile motion, circular motion, friction" },
+        { id: "11p3", ch: "Ch 5-6", title: "Work, Energy, Power & Rotational Motion", topic: "Work-energy theorem, centre of mass, torque, moment of inertia" },
+        { id: "11p4", ch: "Ch 7-9", title: "Gravitation, Solids & Fluids", topic: "Escape velocity, Young's modulus, Bernoulli's principle" },
+        { id: "11p5", ch: "Ch 10-12", title: "Thermal Properties, Thermodynamics & KTG", topic: "First law of thermodynamics, Carnot concepts, degrees of freedom" },
+        { id: "11p6", ch: "Ch 13-14", title: "Oscillations and Waves", topic: "SHM time period, progressive waves, beats, organ pipes" }
+      ],
+      "Chemistry": [
+        { id: "11c1", ch: "Ch 1-2", title: "Basic Concepts & Structure of Atom", topic: "Mole concept, molarity, quantum numbers, electronic configuration" },
+        { id: "11c2", ch: "Ch 3-4", title: "Periodicity & Chemical Bonding", topic: "Periodic trends, VSEPR theory, hybridization, MOT" },
+        { id: "11c3", ch: "Ch 5-6", title: "Thermodynamics & Equilibrium", topic: "Enthalpy, Gibbs energy, Le Chatelier's principle, pH & Ksp" },
+        { id: "11c4", ch: "Ch 7-9", title: "Redox, Organic Basics & Hydrocarbons", topic: "Oxidation number, IUPAC, inductive/resonance effects, alkanes/alkenes/benzene" }
+      ],
+      "Biology": [
+        { id: "11b1", ch: "Unit 1", title: "Diversity in Living World", topic: "Taxonomy, Five Kingdom classification, Plant & Animal Kingdom" },
+        { id: "11b2", ch: "Unit 2", title: "Structural Organisation in Plants & Animals", topic: "Morphology, anatomy of flowering plants, frog" },
+        { id: "11b3", ch: "Unit 3", title: "Cell Structure, Biomolecules & Cell Cycle", topic: "Prokaryotic/eukaryotic cell, enzymes, mitosis & meiosis" },
+        { id: "11b4", ch: "Unit 4", title: "Plant Physiology", topic: "Photosynthesis (C3/C4), respiration (glycolysis/Krebs), PGRs" },
+        { id: "11b5", ch: "Unit 5", title: "Human Physiology", topic: "Breathing, cardiac cycle, nephron, sliding filament, endocrine" }
+      ],
+      "Maths": [
+        { id: "11m1", ch: "Ch 1-3", title: "Sets, Relations, Functions & Trigonometry", topic: "Venn diagrams, domain/range, trigonometric identities" },
+        { id: "11m2", ch: "Ch 4-7", title: "Complex Numbers, Inequalities, P&C, Binomial", topic: "Argand plane, nPr & nCr, Binomial expansion" },
+        { id: "11m3", ch: "Ch 8-10", title: "Sequences, Straight Lines & Conic Sections", topic: "GP, slope of line, circle, parabola, ellipse, hyperbola" },
+        { id: "11m4", ch: "Ch 11-14", title: "3D Geometry, Limits, Derivatives, Stats & Prob", topic: "Standard limits, differentiation, variance, probability" }
+      ],
+      "English": [
+        { id: "11e1", ch: "Hornbill", title: "Hornbill & Snapshots", topic: "Portrait of a Lady, Photograph, Laburnum Top, Ranga's Marriage" }
+      ]
+    }
+  },
+  "12": {
+    label: "12th Science",
+    subjects: {
+      "Physics": [
+        { id: "12p1", ch: "Ch 1-2", title: "Electric Charges, Fields & Potential", topic: "Coulomb's law, Gauss's theorem, electric dipole, capacitors" },
+        { id: "12p2", ch: "Ch 3", title: "Current Electricity", topic: "Drift velocity, Kirchhoff's laws, Wheatstone bridge, EMF" },
+        { id: "12p3", ch: "Ch 4-5", title: "Moving Charges & Magnetism", topic: "Biot-Savart law, Ampere's law, cyclotron/galvanometer, dia/para/ferro" },
+        { id: "12p4", ch: "Ch 6-8", title: "EMI, Alternating Current & EM Waves", topic: "Faraday's law, Lenz's law, LCR resonance, transformer, EM spectrum" },
+        { id: "12p5", ch: "Ch 9-10", title: "Ray Optics & Wave Optics", topic: "TIR, lens maker's formula, prism, Huygens principle, YDSE" },
+        { id: "12p6", ch: "Ch 11-14", title: "Dual Nature, Atoms, Nuclei & Semiconductors", topic: "Photoelectric effect, Bohr atom, binding energy, p-n junction, rectifiers" }
+      ],
+      "Chemistry": [
+        { id: "12c1", ch: "Ch 1-3", title: "Solutions, Electrochemistry & Kinetics", topic: "Raoult's law, colligative properties, Nernst equation, first-order rate" },
+        { id: "12c2", ch: "Ch 4-5", title: "d- and f-Block & Coordination Compounds", topic: "Lanthanoid contraction, Werner's theory, IUPAC, CFT" },
+        { id: "12c3", ch: "Ch 6-7", title: "Haloalkanes, Haloarenes, Alcohols, Phenols, Ethers", topic: "SN1/SN2 mechanisms, Reimer-Tiemann, Williamson synthesis" },
+        { id: "12c4", ch: "Ch 8-10", title: "Aldehydes, Ketones, Carboxylic Acids, Amines, Biomolecules", topic: "Aldol, Cannizzaro, Hoffmann bromamide, carbohydrates & proteins" }
+      ],
+      "Biology": [
+        { id: "12b1", ch: "Unit 6", title: "Reproduction in Flowering Plants & Humans", topic: "Double fertilization, gametogenesis, menstrual cycle, ART" },
+        { id: "12b2", ch: "Unit 7", title: "Genetics and Evolution", topic: "Mendelian disorders, DNA replication, lac operon, Hardy-Weinberg" },
+        { id: "12b3", ch: "Unit 8", title: "Biology in Human Welfare", topic: "Immunity, AIDS/Cancer, microbes in sewage & biogas" },
+        { id: "12b4", ch: "Unit 9", title: "Biotechnology & Its Applications", topic: "Restriction enzymes, PCR, gel electrophoresis, Bt cotton, insulin" },
+        { id: "12b5", ch: "Unit 10", title: "Ecology and Environment", topic: "Population interactions, ecological pyramids, biodiversity hotspots" }
+      ],
+      "Maths": [
+        { id: "12m1", ch: "Ch 1-2", title: "Relations, Functions & Inverse Trig", topic: "Equivalence relations, one-one/onto, principal value branches" },
+        { id: "12m2", ch: "Ch 3-4", title: "Matrices and Determinants", topic: "Invertible matrices, adjoint, solving linear equations" },
+        { id: "12m3", ch: "Ch 5-6", title: "Continuity, Differentiability & Applications", topic: "Chain rule, maxima & minima, rate of change" },
+        { id: "12m4", ch: "Ch 7-9", title: "Integrals, Applications & Differential Equations", topic: "Definite integrals, area under curves, order & degree" },
+        { id: "12m5", ch: "Ch 10-13", title: "Vectors, 3D Geometry, LPP & Probability", topic: "Dot/cross product, shortest distance, Bayes' theorem" }
+      ],
+      "English": [
+        { id: "12e1", ch: "Flamingo", title: "Flamingo & Vistas", topic: "The Last Lesson, Lost Spring, Deep Water, My Mother at Sixty-Six, Tiger King" }
+      ]
+    }
+  }
+};
+
+// ==================== CHAPTER-SPECIFIC NCERT QUESTION BANK ====================
+const CHAPTER_BANK = {
+  "9s1": [
+    ["Direct change of solid into gas without passing through liquid state is called:", "Sublimation", ["Condensation", "Fusion", "Solidification"]],
+    ["Which factor does NOT increase the rate of evaporation?", "Increase in humidity", ["Increase in surface area", "Increase in temperature", "Increase in wind speed"]],
+    ["Latent heat of fusion of ice at 0°C (273 K) is:", "3.34 × 10⁵ J/kg", ["22.5 × 10⁵ J/kg", "4.18 × 10³ J/kg", "1.0 × 10⁵ J/kg"]],
+    ["Dry ice is chemically solid:", "Carbon dioxide (CO₂)", ["Water (H₂O)", "Nitrogen (N₂)", "Ammonia (NH₃)"]],
+    ["Particles of matter have maximum kinetic energy in which state?", "Gaseous state", ["Solid state", "Liquid state", "Bose-Einstein condensate"]]
+  ],
+  "9s2": [
+    ["Scattering of a beam of light by colloidal particles is known as:", "Tyndall effect", ["Brownian motion", "Dispersion", "Refraction"]],
+    ["Brass is a homogeneous solid solution (alloy) of:", "Copper and Zinc", ["Copper and Tin", "Iron and Carbon", "Lead and Tin"]],
+    ["Which of the following is a pure compound rather than a mixture?", "Calcium oxide (CaO)", ["Air", "Milk", "Soil"]],
+    ["The component present in larger amount in a solution is called:", "Solvent", ["Solute", "Precipitate", "Filtrate"]],
+    ["Tincture of iodine is a solution of iodine dissolved in:", "Alcohol", ["Water", "Acetone", "Kerosene"]]
+  ],
+  "9s3": [
+    ["Law of Conservation of Mass was proposed by:", "Antoine Lavoisier", ["John Dalton", "Joseph Proust", "Amedeo Avogadro"]],
+    ["Chemical formula of Ammonium Sulphate is:", "(NH₄)₂SO₄", ["NH₄SO₄", "NH₄(SO₄)₂", "(NH₃)₂SO₄"]],
+    ["Atomicity of a phosphorus (P₄) molecule is:", "4", ["1", "2", "8"]],
+    ["In water (H₂O), the ratio of mass of hydrogen to oxygen is always:", "1 : 8", ["2 : 1", "1 : 16", "8 : 1"]],
+    ["IUPAC symbol for the element Potassium is:", "K", ["P", "Po", "Pt"]]
+  ],
+  "9s4": [
+    ["Neutron was discovered in 1932 by:", "James Chadwick", ["J.J. Thomson", "E. Goldstein", "Ernest Rutherford"]],
+    ["Isotopes of an element have the same atomic number but different:", "Mass numbers", ["Number of protons", "Number of electrons", "Chemical properties"]],
+    ["Which isotope is used in the treatment of cancer?", "Cobalt-60", ["Iodine-131", "Uranium-235", "Carbon-14"]],
+    ["Valency of an element with atomic number 13 (Aluminium) is:", "3", ["1", "2", "5"]],
+    ["Rutherford's alpha-particle scattering experiment led to the discovery of:", "Atomic nucleus", ["Electron", "Neutron", "Valence shell"]]
+  ],
+  "9s5": [
+    ["Which cell organelle is known as the 'Powerhouse of the Cell'?", "Mitochondria", ["Ribosome", "Lysosome", "Golgi apparatus"]],
+    ["Suicidal bags of the cell containing digestive enzymes are:", "Lysosomes", ["Plastids", "Vacuoles", "Centrosomes"]],
+    ["In plant cells, the cell wall is mainly composed of:", "Cellulose", ["Chitin", "Peptidoglycan", "Glycogen"]],
+    ["Movement of water molecules through a selectively permeable membrane is:", "Osmosis", ["Active transport", "Endocytosis", "Plasmolysis"]],
+    ["Which organelle is involved in protein synthesis?", "Ribosome", ["Smooth ER", "Vacuole", "Peroxisome"]]
+  ],
+  "9s6": [
+    ["Which meristematic tissue is responsible for increasing girth (width) of stem?", "Lateral meristem (Cambium)", ["Apical meristem", "Intercalary meristem", "Xylem parenchyma"]],
+    ["Husk of a coconut is made up of which dead mechanical tissue?", "Sclerenchyma", ["Parenchyma", "Collenchyma", "Aerenchyma"]],
+    ["Blood is classified as which type of animal tissue?", "Fluid connective tissue", ["Epithelial tissue", "Muscular tissue", "Nervous tissue"]],
+    ["Which tissue connects bone to another bone?", "Ligament", ["Tendon", "Cartilage", "Areolar tissue"]],
+    ["Water and minerals in plants are transported upwards by:", "Xylem", ["Phloem", "Cambium", "Cortex"]]
+  ],
+  "9s7": [
+    ["Slope of a velocity-time graph gives:", "Acceleration", ["Displacement", "Distance", "Speed"]],
+    ["Area under a velocity-time graph represents:", "Displacement", ["Acceleration", "Jerk", "Force"]],
+    ["A particle moves in a circle of radius R. After half revolution, displacement is:", "2R", ["πR", "2πR", "0"]],
+    ["SI unit of retardation (negative acceleration) is:", "m/s²", ["m/s", "m²/s", "N·s"]],
+    ["Uniform circular motion is an example of:", "Accelerated motion", ["Uniform velocity motion", "Zero force motion", "Linear motion"]]
+  ],
+  "9s8": [
+    ["Inertia of a body depends directly on its:", "Mass", ["Velocity", "Volume", "Shape"]],
+    ["Rate of change of momentum is directly proportional to applied force. This is:", "Newton's Second Law", ["Newton's First Law", "Newton's Third Law", "Law of Gravitation"]],
+    ["SI unit of linear momentum is:", "kg·m/s", ["kg·m/s²", "N/m", "J/s"]],
+    ["Recoiling of a gun after firing a bullet illustrates:", "Conservation of momentum", ["Inertia of rest", "Archimedes' principle", "Bernoulli's theorem"]],
+    ["1 Newton is equal to:", "1 kg·m/s²", ["1 g·cm/s²", "1 kg·m/s", "9.8 kg·m/s²"]]
+  ],
+  "9s9": [
+    ["Value of Universal Gravitational Constant (G) is:", "6.67 × 10⁻¹¹ N·m²/kg²", ["9.8 m/s²", "6.022 × 10²³", "3 × 10⁸ m/s"]],
+    ["Acceleration due to gravity (g) on the Moon is what fraction of Earth's g?", "1/6", ["1/4", "1/2", "1/10"]],
+    ["An object floats in a liquid when its density is:", "Less than the liquid", ["Greater than the liquid", "Double the liquid", "Infinite"]],
+    ["SI unit of thrust and weight is:", "Newton (N)", ["Pascal (Pa)", "Joule (J)", "Kilogram (kg)"]],
+    ["Lactometers used to test purity of milk work on:", "Archimedes' principle", ["Pascal's law", "Hooke's law", "Ohm's law"]]
+  ],
+  "9s10": [
+    ["1 kilowatt-hour (1 unit of electrical energy) equals:", "3.6 × 10⁶ J", ["3.6 × 10³ J", "1000 J", "360 J"]],
+    ["Work done is zero when the angle between force and displacement is:", "90°", ["0°", "180°", "45°"]],
+    ["If velocity of a moving car is doubled, its kinetic energy becomes:", "4 times", ["2 times", "8 times", "Half"]],
+    ["SI unit of power is:", "Watt (J/s)", ["Joule (J)", "Newton (N)", "Pascal (Pa)"]],
+    ["Water stored at a height in a dam possesses:", "Potential energy", ["Kinetic energy", "Chemical energy", "Nuclear energy"]]
+  ],
+  "9s11": [
+    ["Audible range of sound frequency for normal human ears is:", "20 Hz to 20,000 Hz", ["0 Hz to 20 Hz", "Above 20,000 Hz", "100 Hz to 1000 Hz"]],
+    ["Minimum distance from a reflecting surface to hear a distinct echo at 22°C is:", "17.2 m", ["34.4 m", "8.6 m", "10.0 m"]],
+    ["Sound waves in air are:", "Longitudinal mechanical waves", ["Transverse electromagnetic waves", "Transverse mechanical waves", "Matter waves"]],
+    ["SONAR uses which type of waves to measure sea depth?", "Ultrasonic waves", ["Infrasonic waves", "Radio waves", "Microwaves"]],
+    ["Loudness of a sound depends primarily on its:", "Amplitude", ["Frequency", "Wavelength", "Speed"]]
+  ],
+  "9s12": [
+    ["Which of the following is a Rabi crop grown in winter?", "Wheat and Mustard", ["Paddy and Maize", "Soyabean and Cotton", "Pigeon pea and Groundnut"]],
+    ["Growing two or more crops simultaneously in a definite row pattern is:", "Inter-cropping", ["Mixed cropping", "Crop rotation", "Monoculture"]],
+    ["Italian bee variety commonly used for commercial honey production is:", "Apis mellifera", ["Apis dorsata", "Apis florae", "Apis cerana indica"]],
+    ["Macronutrient required by plants in large quantities from soil is:", "Nitrogen, Phosphorus, Potassium", ["Iron and Zinc", "Boron and Chlorine", "Manganese and Copper"]],
+    ["Culturing of marine fish in coastal waters is called:", "Mariculture", ["Apiculture", "Sericulture", "Vermicomposting"]]
+  ],
+  "10s1": [
+    ["Burning of magnesium ribbon in air forms a white powder of:", "Magnesium oxide (MgO)", ["Magnesium hydroxide", "Magnesium carbonate", "Magnesium nitride"]],
+    ["Electrolysis of water produces H₂ and O₂ gases in volume ratio:", "2 : 1", ["1 : 2", "1 : 1", "8 : 1"]],
+    ["Reaction CaO + H₂O → Ca(OH)₂ + Heat is both combination and:", "Exothermic reaction", ["Endothermic reaction", "Displacement reaction", "Double displacement"]],
+    ["In CuO + H₂ → Cu + H₂O, the substance getting reduced is:", "CuO", ["H₂", "Cu", "H₂O"]],
+    ["Chips packets are flushed with which unreactive gas to prevent rancidity?", "Nitrogen (N₂)", ["Oxygen (O₂)", "Chlorine (Cl₂)", "Hydrogen (H₂)"]]
+  ],
+  "10s2": [
+    ["Chemical formula of Plaster of Paris (POP) is:", "CaSO₄·½H₂O", ["CaSO₄·2H₂O", "Na₂CO₃·10H₂O", "CaOCl₂"]],
+    ["Tooth decay starts when the pH of the mouth falls below:", "5.5", ["7.0", "8.2", "6.8"]],
+    ["Which acid is injected during a honeybee sting?", "Methanoic acid (Formic acid)", ["Acetic acid", "Citric acid", "Tartaric acid"]],
+    ["Bleaching powder is manufactured by reacting chlorine with dry:", "Slaked lime Ca(OH)₂", ["Quick lime CaO", "Limestone CaCO₃", "Baking soda NaHCO₃"]],
+    ["Brine solution on electrolysis produces NaOH, Cl₂ and:", "Hydrogen (H₂)", ["Oxygen (O₂)", "Carbon dioxide (CO₂)", "Nitrogen (N₂)"]]
+  ],
+  "10s3": [
+    ["Which metal is liquid at room temperature?", "Mercury (Hg)", ["Gallium", "Sodium", "Lead"]],
+    ["Cinnabar (HgS) is an ore of which metal?", "Mercury", ["Zinc", "Copper", "Lead"]],
+    ["Thermite reaction used to join railway tracks uses aluminium and:", "Iron(III) oxide (Fe₂O₃)", ["Copper oxide (CuO)", "Zinc oxide (ZnO)", "Magnesium oxide"]],
+    ["Solder is an alloy of:", "Lead and Tin", ["Copper and Zinc", "Copper and Tin", "Iron and Nickel"]],
+    ["Which non-metal conducts electricity due to free delocalized electrons?", "Graphite", ["Diamond", "Sulphur", "Phosphorus"]]
+  ],
+  "10s4": [
+    ["General formula of homologous series of Alkynes is:", "CₙH₂ₙ₋₂", ["CₙH₂ₙ₊₂", "CₙH₂ₙ", "CₙH₂ₙ₊₁OH"]],
+    ["Number of covalent bonds present in a molecule of Ethane (C₂H₆) is:", "7", ["6", "8", "5"]],
+    ["5–8% solution of acetic acid in water is widely known as:", "Vinegar", ["Rectified spirit", "Formalin", "Tincture"]],
+    ["Functional group present in Propanone (Acetone) is:", "Ketone (-CO-)", ["Aldehyde (-CHO)", "Alcohol (-OH)", "Carboxylic acid (-COOH)"]],
+    ["Vegetable oils are converted into saturated fats using Nickel catalyst by:", "Hydrogenation", ["Esterification", "Saponification", "Dehydration"]]
+  ],
+  "10s5": [
+    ["Breakdown of pyruvate to give CO₂, water and energy takes place in:", "Mitochondria", ["Cytoplasm", "Chloroplast", "Nucleus"]],
+    ["Which enzyme present in saliva breaks down starch into maltose?", "Salivary amylase", ["Pepsin", "Trypsin", "Lipase"]],
+    ["Structural and functional filtration unit of the human kidney is:", "Nephron", ["Neuron", "Alveolus", "Villus"]],
+    ["Oxygenated blood from lungs enters which chamber of the human heart?", "Left atrium", ["Right atrium", "Left ventricle", "Right ventricle"]],
+    ["Normal systolic and diastolic blood pressure in a healthy adult is:", "120 / 80 mmHg", ["80 / 120 mmHg", "140 / 90 mmHg", "100 / 60 mmHg"]]
+  ],
+  "10s6": [
+    ["Microscopic gap between two adjacent neurons is called:", "Synapse", ["Axon", "Dendrite", "Myelin sheath"]],
+    ["Part of human brain responsible for posture, balance and precision:", "Cerebellum", ["Cerebrum", "Medulla", "Hypothalamus"]],
+    ["Which plant hormone promotes cell division rapidly in fruits and seeds?", "Cytokinin", ["Abscisic acid", "Ethylene", "Gibberellin"]],
+    ["Deficiency of iodine in diet causes goitre due to low secretion of:", "Thyroxine", ["Insulin", "Adrenaline", "Growth hormone"]],
+    ["Growth of pollen tube towards ovule is an example of:", "Chemotropism", ["Phototropism", "Geotropism", "Hydrotropism"]]
+  ],
+  "10s7": [
+    ["Plasmodium (malarial parasite) reproduces asexually by:", "Multiple fission", ["Binary fission", "Budding", "Fragmentation"]],
+    ["Anther of a flowering plant contains:", "Pollen grains", ["Ovules", "Sepals", "Carpels"]],
+    ["Site of fertilization in the human female reproductive system is:", "Oviduct (Fallopian tube)", ["Uterus", "Ovary", "Cervix"]],
+    ["Which contraceptive method prevents both pregnancy and STDs?", "Condom (Barrier method)", ["Copper-T", "Oral pills", "Tubectomy"]],
+    ["Bryophyllum propagates vegetatively through notches on its:", "Leaves", ["Roots", "Stems", "Flowers"]]
+  ],
+  "10s8": [
+    ["Phenotypic ratio of Mendel's dihybrid cross in F₂ generation is:", "9 : 3 : 3 : 1", ["3 : 1", "1 : 2 : 1", "2 : 1"]],
+    ["Sex of a human child is determined by:", "Chromosome inherited from father (X or Y)", ["Chromosome from mother", "Temperature of womb", "Time of fertilization"]],
+    ["Genotypic ratio of Mendel's monohybrid cross (Tt × Tt) is:", "1 : 2 : 1", ["3 : 1", "9 : 3 : 3 : 1", "1 : 1"]],
+    ["How many pairs of autosomes are present in a normal human cell?", "22 pairs", ["23 pairs", "1 pair", "46 pairs"]],
+    ["Alternative forms of a gene occupying the same locus are called:", "Alleles", ["Chromatids", "Centromeres", "Mutagens"]]
+  ],
+  "10s9": [
+    ["Mirror used by dentists and as shaving mirror to see enlarged erect image:", "Concave mirror", ["Convex mirror", "Plane mirror", "Cylindrical mirror"]],
+    ["SI unit of power of a lens is:", "Dioptre (D)", ["Metre (m)", "Watt (W)", "Candela (cd)"]],
+    ["Refractive index of diamond (highest among natural media) is:", "2.42", ["1.33", "1.50", "1.00"]],
+    ["A convex lens forms a real, inverted image of same size when object is at:", "2F₁", ["F₁", "Between F₁ and O", "Infinity"]],
+    ["Magnification produced by a rear-view convex mirror is always:", "Less than +1", ["Equal to -1", "Greater than +1", "Equal to 0"]]
+  ],
+  "10s10": [
+    ["Myopia (near-sightedness) is corrected using a lens of suitable power:", "Concave lens", ["Convex lens", "Cylindrical lens", "Bifocal lens"]],
+    ["Twinkling of stars is caused by:", "Atmospheric refraction", ["Dispersion of light", "Total internal reflection", "Scattering of light"]],
+    ["Which colour of white light bends the least while passing through a glass prism?", "Red", ["Violet", "Blue", "Green"]],
+    ["Clear sky appears blue because air molecules scatter shorter wavelengths:", "Blue light strongly", ["Red light strongly", "Yellow light strongly", "Infrared rays"]],
+    ["Least distance of distinct vision for a young adult with normal vision is:", "25 cm", ["25 m", "2.5 cm", "Infinity"]]
+  ],
+  "10s11": [
+    ["SI unit of electrical resistivity is:", "Ohm-metre (Ω·m)", ["Ohm (Ω)", "Ohm/metre", "Volt/Ampere"]],
+    ["Filament of an electric bulb is made of Tungsten because of its:", "Very high melting point (3380°C)", ["Low melting point", "Low resistance", "Magnetic nature"]],
+    ["In domestic circuits, all appliances are connected in:", "Parallel", ["Series", "Mixed series only", "Star-delta"]],
+    ["Commercial unit of electrical energy is:", "kilowatt-hour (kWh)", ["Watt", "Joule/sec", "Volt-ampere"]],
+    ["If length of a wire is doubled keeping area constant, its resistance becomes:", "Double (2R)", ["Half (R/2)", "Four times (4R)", "Unchanged"]]
+  ],
+  "10s12": [
+    ["Magnetic field lines inside a long current-carrying solenoid are:", "Parallel straight lines (uniform)", ["Circular", "Zero", "Perpendicular to axis"]],
+    ["Direction of force on a current-carrying conductor in a magnetic field is given by:", "Fleming's Left-Hand Rule", ["Fleming's Right-Hand Rule", "Right-Hand Thumb Rule", "Ohm's Law"]],
+    ["Frequency of Alternating Current (AC) supplied in Indian households is:", "50 Hz", ["60 Hz", "100 Hz", "220 Hz"]],
+    ["Colour of insulation on the Earth wire in Indian domestic wiring is:", "Green", ["Red", "Black", "Yellow"]],
+    ["Overloading in a domestic circuit is prevented by connecting a:", "Fuse / MCB in live wire", ["Ammeter in parallel", "Rheostat in neutral", "Galvanometer"]]
+  ],
+  "10s13": [
+    ["In a terrestrial ecosystem, green plants capture about what % of sunlight energy?", "1%", ["10%", "50%", "90%"]],
+    ["Maximum concentration of harmful pesticides (DDT) occurs at top trophic level due to:", "Biological magnification", ["Eutrophication", "Decomposition", "Nitrogen fixation"]],
+    ["Ozone layer in stratosphere shields Earth from harmful:", "Ultraviolet (UV) radiation", ["Infrared rays", "Radio waves", "X-rays"]],
+    ["Which of the following is a biodegradable waste?", "Vegetable peels and paper", ["Polythene bags", "Glass bottles", "DDT pesticide"]],
+    ["Main synthetic chemicals responsible for ozone depletion are:", "Chlorofluorocarbons (CFCs)", ["Carbon dioxide", "Methane", "Sulphur dioxide"]]
+  ],
+  "11p1": [
+    ["Dimensional formula of Planck's constant (h) is identical to that of:", "Angular momentum", ["Linear momentum", "Force", "Power"]],
+    ["Number of significant figures in 0.00450 is:", "3", ["5", "6", "2"]],
+    ["Area under acceleration-time graph gives:", "Change in velocity", ["Displacement", "Distance", "Force"]],
+    ["1 Parsec is approximately equal to:", "3.08 × 10¹⁶ m", ["9.46 × 10¹⁵ m", "1.496 × 10¹¹ m", "3 × 10⁸ m"]]
+  ],
+  "11p2": [
+    ["Horizontal range of a projectile is maximum when angle of projection is:", "45°", ["30°", "60°", "90°"]],
+    ["At the highest point of a projectile trajectory, angle between velocity and acceleration is:", "90°", ["0°", "45°", "180°"]],
+    ["Centripetal acceleration of a particle moving in circle of radius r with speed v is:", "v² / r", ["v / r²", "v² r", "r / v²"]],
+    ["Banking of roads on curved tracks provides necessary:", "Centripetal force", ["Centrifugal force", "Gravitational force", "Viscous drag"]]
+  ],
+  "11p3": [
+    ["Moment of inertia of a solid uniform disc of mass M and radius R about its axis is:", "½ MR²", ["MR²", "⅖ MR²", "⅔ MR²"]],
+    ["Rate of change of angular momentum of a system equals external:", "Torque", ["Force", "Impulse", "Power"]],
+    ["In an inelastic collision, which physical quantity is NOT conserved?", "Kinetic energy", ["Linear momentum", "Total energy", "Angular momentum"]]
+  ],
+  "11p4": [
+    ["Escape velocity from the surface of Earth is approximately:", "11.2 km/s", ["7.9 km/s", "9.8 km/s", "3.0 km/s"]],
+    ["Bernoulli's theorem is based on the conservation of:", "Energy", ["Mass", "Momentum", "Angular momentum"]],
+    ["SI unit of coefficient of viscosity is:", "Pa·s (Poiseuille)", ["N/m", "J/m²", "kg/m³"]]
+  ],
+  "11p5": [
+    ["For an isothermal process of an ideal gas, which quantity remains constant?", "Temperature (ΔU = 0)", ["Pressure", "Volume", "Heat Q = 0"]],
+    ["Degrees of freedom of a rigid diatomic gas molecule at room temperature:", "5", ["3", "6", "7"]],
+    ["First law of thermodynamics ΔQ = ΔU + ΔW is a statement of conservation of:", "Energy", ["Momentum", "Entropy", "Mass"]]
+  ],
+  "11p6": [
+    ["Time period of a simple pendulum of length L is proportional to:", "√L", ["L", "L²", "1/√L"]],
+    ["In Simple Harmonic Motion, acceleration is maximum at:", "Extreme positions", ["Mean position", "Half amplitude", "Everywhere constant"]],
+    ["Beats are produced due to superposition of two waves of slightly different:", "Frequencies", ["Amplitudes", "Speeds", "Phases"]]
+  ],
+  "11c1": [
+    ["Which quantum number determines the shape of an atomic orbital?", "Azimuthal quantum number (l)", ["Principal (n)", "Magnetic (m)", "Spin (s)"]],
+    ["Number of radial nodes in a 3p orbital (n - l - 1) is:", "1", ["2", "0", "3"]],
+    ["Which concentration term is independent of temperature?", "Molality (m)", ["Molarity (M)", "Normality (N)", "Volume %"]]
+  ],
+  "11c2": [
+    ["Shape of SF₆ molecule according to VSEPR theory is:", "Octahedral", ["Tetrahedral", "Trigonal bipyramidal", "Square planar"]],
+    ["Hybridization of carbon atoms in ethyne (C₂H₂) is:", "sp", ["sp²", "sp³", "sp³d"]],
+    ["Bond order of O₂ molecule according to Molecular Orbital Theory is:", "2", ["1", "2.5", "3"]]
+  ],
+  "11c3": [
+    ["A process is spontaneous at all temperatures when:", "ΔH < 0 and ΔS > 0", ["ΔH > 0 and ΔS < 0", "ΔH > 0 and ΔS > 0", "ΔH < 0 and ΔS < 0"]],
+    ["Conjugate base of H₂SO₄ is:", "HSO₄⁻", ["SO₄²⁻", "H₃SO₄⁺", "OH⁻"]]
+  ],
+  "11c4": [
+    ["Oxidation number of Mn in KMnO₄ is:", "+7", ["+6", "+4", "+2"]],
+    ["Benzene undergoes predominantly which type of organic reactions?", "Electrophilic substitution", ["Nucleophilic addition", "Free radical addition", "Elimination"]]
+  ],
+  "11b1": [
+    ["Binomial nomenclature system was introduced by:", "Carolus Linnaeus", ["R.H. Whittaker", "Ernst Mayr", "Charles Darwin"]],
+    ["Cell wall of fungi is composed of:", "Chitin", ["Cellulose", "Peptidoglycan", "Silica"]]
+  ],
+  "11b2": [
+    ["Casparian strips made of suberin are found in which layer of root?", "Endodermis", ["Epidermis", "Pericycle", "Pith"]],
+    ["Heart of a frog consists of how many chambers?", "3 chambers (2 atria, 1 ventricle)", ["2 chambers", "4 chambers", "1 chamber"]]
+  ],
+  "11b3": [
+    ["Crossing over between non-sister chromatids occurs during:", "Pachytene of Prophase I", ["Leptotene", "Zygotene", "Diakinesis"]],
+    ["Most abundant protein in the whole biosphere is:", "RuBisCO", ["Collagen", "Insulin", "Hemoglobin"]]
+  ],
+  "11b4": [
+    ["First stable product of C₄ cycle (Hatch-Slack pathway) is:", "Oxaloacetic acid (OAA)", ["3-PGA", "RuBP", "Pyruvic acid"]],
+    ["Gaseous plant hormone responsible for fruit ripening is:", "Ethylene", ["Auxin", "Gibberellin", "Abscisic acid"]]
+  ],
+  "11b5": [
+    ["Pacemaker of the human heart is:", "SA Node", ["AV Node", "Bundle of His", "Purkinje fibres"]],
+    ["Functional contractile unit of a skeletal muscle fibre is:", "Sarcomere", ["Myofibril", "Sarcolemma", "Fascicle"]]
+  ],
+  "12p1": [
+    ["SI unit of electric dipole moment is:", "Coulomb-metre (C·m)", ["Coulomb/metre", "Newton/Coulomb", "Volt-metre"]],
+    ["Electric field inside a hollow uniformly charged spherical conductor is:", "Zero", ["kQ/R²", "Infinite", "kQ/R"]],
+    ["When a dielectric slab (K) is inserted between capacitor plates, capacitance becomes:", "K times", ["1/K times", "Unchanged", "Zero"]]
+  ],
+  "12p2": [
+    ["Kirchhoff's junction rule (first law) is based on conservation of:", "Electric charge", ["Energy", "Momentum", "Mass"]],
+    ["SI unit of electron mobility is:", "m² / (V·s)", ["V·s / m²", "m / s", "Ω·m"]],
+    ["A Wheatstone bridge is balanced when:", "P / Q = R / S", ["P × Q = R × S", "P + Q = R + S", "P - Q = R - S"]]
+  ],
+  "12p3": [
+    ["Magnetic field at the centre of a circular coil of radius R carrying current I is:", "μ₀I / 2R", ["μ₀I / 2πR", "μ₀I / 4πR", "μ₀IR"]],
+    ["Relative permeability (μᵣ) of a diamagnetic substance is:", "Slightly less than 1", ["Very large (> 1000)", "Slightly greater than 1", "Zero"]]
+  ],
+  "12p4": [
+    ["Lenz's law is a direct consequence of the law of conservation of:", "Energy", ["Charge", "Angular momentum", "Mass"]],
+    ["Power factor (cos φ) of a purely inductive or capacitive AC circuit is:", "Zero", ["1", "0.5", "0.707"]],
+    ["Which electromagnetic waves are used in radar and aircraft navigation?", "Microwaves", ["Gamma rays", "Ultraviolet rays", "X-rays"]]
+  ],
+  "12p5": [
+    ["Total Internal Reflection (TIR) occurs when light travels from:", "Denser to rarer medium at i > ic", ["Rarer to denser at i < ic", "Vacuum to glass", "Air to water"]],
+    ["In Young's Double Slit Experiment, fringe width β is proportional to:", "Wavelength (λ)", ["Slit separation (d)", "1 / λ", "Square of distance"]]
+  ],
+  "12p6": [
+    ["Stopping potential in photoelectric effect depends on:", "Frequency of incident light", ["Intensity of light", "Area of emitter", "Distance of source"]],
+    ["In a p-type semiconductor, the majority charge carriers are:", "Holes", ["Electrons", "Neutrons", "Positrons"]],
+    ["Energy gap in a pure silicon semiconductor at room temperature is about:", "1.1 eV", ["0.01 eV", "5.5 eV", "9.0 eV"]]
+  ],
+  "12c1": [
+    ["Which colligative property is best for determining molar mass of proteins?", "Osmotic pressure", ["Elevation in boiling point", "Depression in freezing point", "Relative lowering of vapour pressure"]],
+    ["Unit of rate constant (k) for a first-order reaction is:", "s⁻¹", ["mol L⁻¹ s⁻¹", "L mol⁻¹ s⁻¹", "L² mol⁻² s⁻¹"]]
+  ],
+  "12c2": [
+    ["Coordination number of Cobalt in [Co(en)₃]³⁺ is:", "6", ["3", "4", "2"]],
+    ["Lanthanoid contraction is caused by poor shielding of nuclear charge by:", "4f electrons", ["5d electrons", "6s electrons", "3d electrons"]]
+  ],
+  "12c3": [
+    ["SN1 reaction proceeds with complete:", "Racemization", ["Inversion of configuration", "Retention of configuration", "Elimination"]],
+    ["Phenol reacts with chloroform and aqueous NaOH to give salicylaldehyde in:", "Reimer-Tiemann reaction", ["Kolbe's reaction", "Wurtz reaction", "Friedel-Crafts reaction"]]
+  ],
+  "12c4": [
+    ["Aldol condensation is shown by aldehydes/ketones having at least one:", "α-hydrogen atom", ["β-hydrogen atom", "Aromatic ring", "Carboxyl group"]],
+    ["Which vitamin deficiency causes Pernicious anaemia?", "Vitamin B₁₂", ["Vitamin C", "Vitamin D", "Vitamin K"]]
+  ],
+  "12b1": [
+    ["Double fertilization is a unique characteristic feature of:", "Angiosperms", ["Gymnosperms", "Pteridophytes", "Bryophytes"]],
+    ["Hormone responsible for ovulation surge at mid-menstrual cycle (14th day):", "LH (Luteinizing Hormone)", ["Progesterone", "Prolactin", "Oxytocin"]]
+  ],
+  "12b2": [
+    ["During DNA replication, the leading strand is synthesized:", "Continuously in 5' → 3' direction", ["Discontinuously in 3' → 5'", "By RNA polymerase", "Without primer"]],
+    ["In lac operon, lactose acts as an:", "Inducer", ["Repressor", "Co-repressor", "Promoter"]]
+  ],
+  "12b3": [
+    ["Widal test is used to confirm which bacterial disease?", "Typhoid", ["Malaria", "Pneumonia", "Dengue"]],
+    ["Statins used as blood-cholesterol lowering agents are produced by yeast:", "Monascus purpureus", ["Saccharomyces cerevisiae", "Trichoderma polysporum", "Aspergillus niger"]]
+  ],
+  "12b4": [
+    ["Taq DNA polymerase used in PCR is isolated from thermophilic bacterium:", "Thermus aquaticus", ["Escherichia coli", "Agrobacterium tumefaciens", "Bacillus subtilis"]],
+    ["In gel electrophoresis, DNA fragments move towards which electrode?", "Anode (positive)", ["Cathode (negative)", "Remain stationary", "Both poles"]]
+  ],
+  "12b5": [
+    ["Pyramid of energy in any ecosystem is always:", "Upright", ["Inverted", "Spindle-shaped", "Urn-shaped"]],
+    ["Interaction where one species benefits and the other is neither harmed nor benefited:", "Commensalism (+, 0)", ["Mutualism (+, +)", "Parasitism (+, -)", "Amensalism (-, 0)"]]
+  ]
+};
+
+// ==================== STATE & STORAGE ====================
+let state = {
+  name: "",
+  cls: "10",
+  roll: "",
+  subject: "Science",
+  xp: 0,
+  streak: 1,
+  stars: 0,
+  solved: 0,
+  chStars: {},
+  sound: true
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem("tc_arcade_v4") || "null");
+  if (saved && typeof saved === "object") state = { ...state, ...saved };
+} catch (e) {}
+
+function saveState() {
+  try { localStorage.setItem("tc_arcade_v4", JSON.stringify(state)); } catch (e) {}
+}
+
+let audioCtx = null;
+function playTone(freq, dur, type) {
+  if (!state.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type || "sine";
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+function toggleSound() {
+  state.sound = !state.sound;
+  document.getElementById("soundToggle").textContent = state.sound ? "🔊" : "🔇";
+  saveState();
+}
+
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function makeMCQ(q, correct, wrongs) {
+  const opts = shuffle([String(correct), ...wrongs.map(String)]);
+  return { q, opts, ans: opts.indexOf(String(correct)) };
+}
+
+// ==================== CHAPTER-STRICT GENERATOR ====================
+function generateChapterNumerical(chId, idx) {
+  if (chId === "9s1") {
+    const c = randInt(15, 95);
+    return makeMCQ(`Convert ${c}°C temperature to the Kelvin scale:`, `${c + 273} K`, [`${c - 273} K`, `${c + 100} K`, `${273 - c} K`]);
+  }
+  if (chId === "9s2") {
+    const sol = randInt(10, 40), wat = 100 - sol;
+    return makeMCQ(`A solution contains ${sol} g common salt in ${wat} g water. Mass % concentration is:`, `${sol}%`, [`${(sol*100/wat).toFixed(1)}%`, `${wat}%`, `${sol/2}%`]);
+  }
+  if (chId === "9s3") {
+    const mol = randInt(2, 6);
+    return makeMCQ(`Calculate molecular mass of ${mol} moles of CO₂ (C=12, O=16):`, `${mol * 44} g`, [`${mol * 28} g`, `${mol * 32} g`, `${mol * 18} g`]);
+  }
+  if (chId === "9s4") {
+    const p = randInt(6, 17), n = p + randInt(0, 2);
+    return makeMCQ(`An atom has ${p} protons and ${n} neutrons. Its mass number (A) is:`, p + n, [p, n, 2 * p]);
+  }
+  if (chId === "9s7") {
+    const u = randInt(2, 10), a = randInt(2, 5), t = randInt(3, 8);
+    return makeMCQ(`A car starts at u = ${u} m/s with acceleration ${a} m/s² for ${t} s. Final velocity v =`, `${u + a*t} m/s`, [`${u*t + a} m/s`, `${a*t} m/s`, `${u + a + t} m/s`]);
+  }
+  if (chId === "9s8") {
+    const m = randInt(4, 15), a = randInt(2, 8);
+    return makeMCQ(`Force required to accelerate a ${m} kg mass at ${a} m/s² is:`, `${m * a} N`, [`${m + a} N`, `${(m/a).toFixed(1)} N`, `${2*m*a} N`]);
+  }
+  if (chId === "9s9") {
+    const m = randInt(6, 30);
+    return makeMCQ(`Weight of a ${m} kg object on Earth (g = 10 m/s²) is:`, `${m * 10} N`, [`${m} N`, `${(m*10/6).toFixed(1)} N`, `${m + 10} N`]);
+  }
+  if (chId === "9s10") {
+    const m = randInt(2, 8), v = randInt(3, 10);
+    return makeMCQ(`Kinetic energy of a ${m} kg body moving at ${v} m/s is:`, `${0.5 * m * v * v} J`, [`${m * v * v} J`, `${m * v} J`, `${0.5 * m * v} J`]);
+  }
+  if (chId === "9s11") {
+    const f = randInt(100, 500), lam = randInt(2, 5);
+    return makeMCQ(`A sound wave has frequency ${f} Hz and wavelength ${lam} m. Its speed is:`, `${f * lam} m/s`, [`${(f/lam).toFixed(1)} m/s`, `${f + lam} m/s`, `${2*f*lam} m/s`]);
+  }
+  if (chId === "10s9") {
+    if (idx % 2 === 0) {
+      const f = randInt(10, 40);
+      return makeMCQ(`Radius of curvature of a spherical mirror of focal length ${f} cm is:`, `${2 * f} cm`, [`${f / 2} cm`, `${f} cm`, `${f + 10} cm`]);
+    }
+    const fCm = [10, 20, 25, 50][idx % 4];
+    return makeMCQ(`Power of a convex lens of focal length +${fCm} cm is:`, `+${100/fCm} D`, [`-${100/fCm} D`, `+${fCm} D`, `+${fCm/100} D`]);
+  }
+  if (chId === "10s11") {
+    if (idx % 2 === 0) {
+      const r1 = randInt(4, 15), r2 = randInt(4, 15);
+      return makeMCQ(`Resistors of ${r1} Ω and ${r2} Ω in series give total resistance:`, `${r1 + r2} Ω`, [`${Math.abs(r1 - r2)} Ω`, `${r1 * r2} Ω`, `${((r1*r2)/(r1+r2)).toFixed(1)} Ω`]);
+    }
+    const v = randInt(12, 36), r = [2, 3, 4, 6][idx % 4];
+    return makeMCQ(`Current flowing through a ${r} Ω resistor connected across ${v} V battery:`, `${v / r} A`, [`${v * r} A`, `${v + r} A`, `${(r/v).toFixed(2)} A`]);
+  }
+  if (chId === "10s13") {
+    const e = randInt(1, 9) * 1000;
+    return makeMCQ(`If producers trap ${e} J solar energy, energy available to primary consumers (10% law):`, `${e / 10} J`, [`${e / 100} J`, `${e} J`, `${e / 2} J`]);
+  }
+  if (chId === "9m1") {
+    const a = randInt(3, 9), b = randInt(2, 7);
+    return makeMCQ(`Simplify (${a} + √${b})(${a} - √${b}):`, a*a - b, [a*a + b, a - b, 2*a]);
+  }
+  if (chId === "9m2") {
+    const a = randInt(2, 6);
+    return makeMCQ(`Remainder when x³ + 3x² + 3x + 1 is divided by (x - ${a}):`, Math.pow(a+1, 3), [Math.pow(a, 3), 3*a + 1, 0]);
+  }
+  if (chId === "9m3") {
+    const x = randInt(-8, -1), y = randInt(1, 8);
+    return makeMCQ(`In which quadrant does point (${x}, ${y}) lie?`, "Quadrant II", ["Quadrant I", "Quadrant III", "Quadrant IV"]);
+  }
+  if (chId === "9m4") {
+    const x = randInt(1, 5);
+    return makeMCQ(`If (${x}, y) is a solution of 2x + y = 15, find y:`, 15 - 2*x, [15 + 2*x, 2*x, 15 - x]);
+  }
+  if (chId === "9m6") {
+    const ang = randInt(35, 130);
+    return makeMCQ(`Supplement of an angle measuring ${ang}° is:`, `${180 - ang}°`, [`${90 - ang}°`, `${360 - ang}°`, `${ang}°`]);
+  }
+  if (chId === "9m10") {
+    const s = randInt(10, 20);
+    return makeMCQ(`In Heron's formula, semi-perimeter of an equilateral triangle of side ${s} cm is:`, `${1.5 * s} cm`, [`${3 * s} cm`, `${s} cm`, `${2 * s} cm`]);
+  }
+  if (chId === "9m11") {
+    const r = randInt(3, 9);
+    return makeMCQ(`Total surface area of a solid hemisphere of radius ${r} cm is:`, `${3 * r * r}π cm²`, [`${2 * r * r}π cm²`, `${4 * r * r}π cm²`, `${r * r}π cm²`]);
+  }
+  if (chId === "10m1") {
+    const hcf = randInt(4, 14), lcm = randInt(20, 60);
+    return makeMCQ(`If HCF(a, b) = ${hcf} and LCM(a, b) = ${lcm}, then product a × b =`, hcf * lcm, [hcf + lcm, lcm - hcf, 2 * hcf * lcm]);
+  }
+  if (chId === "10m2") {
+    const r1 = randInt(2, 7), r2 = randInt(1, 6);
+    return makeMCQ(`Product of zeroes of polynomial x² - ${r1+r2}x + ${r1*r2} is:`, r1 * r2, [r1 + r2, -(r1 * r2), -(r1 + r2)]);
+  }
+  if (chId === "10m4") {
+    const b = randInt(5, 11), c = randInt(1, 4);
+    return makeMCQ(`Discriminant D = b² - 4ac of quadratic equation x² + ${b}x + ${c} = 0 is:`, b*b - 4*c, [b*b + 4*c, b - 4*c, 4*c - b*b]);
+  }
+  if (chId === "10m5") {
+    const a = randInt(2, 9), d = randInt(2, 6), n = randInt(6, 15);
+    return makeMCQ(`Find the ${n}th term of the AP: ${a}, ${a+d}, ${a+2*d}, ...`, a + (n-1)*d, [a + n*d, a + (n-2)*d, n*d]);
+  }
+  if (chId === "10m7") {
+    const x = randInt(3, 8), y = randInt(4, 9);
+    return makeMCQ(`Distance of point P(${x}, ${y}) from origin O(0, 0) is:`, `√${x*x + y*y}`, [x + y, `√${Math.abs(x*x - y*y)}`, x * y]);
+  }
+  if (chId === "10m8") {
+    const vals = [
+      ["Value of sin² 30° + cos² 30° is:", "1", ["0", "1/2", "√3/2"]],
+      ["Value of tan 45° + cot 45° is:", "2", ["1", "0", "√2"]],
+      ["Value of sec² 60° - tan² 60° is:", "1", ["3", "4", "0"]],
+      ["If sin A = 3/5, then cos A is:", "4/5", ["3/4", "5/3", "1/5"]]
+    ];
+    const v = vals[idx % vals.length];
+    return makeMCQ(v[0], v[1], v[2]);
+  }
+  if (chId === "10m14") {
+    const fav = randInt(1, 5);
+    return makeMCQ(`A fair die is rolled once. Probability of getting a number ≤ ${fav} is:`, `${fav}/6`, [`${6-fav}/6`, `1/${fav}`, `${fav}/12`]);
+  }
+  if (chId === "11m1") {
+    const n = randInt(3, 8);
+    return makeMCQ(`Total number of subsets of a finite set containing ${n} elements is:`, Math.pow(2, n), [2 * n, n * n, Math.pow(2, n) - 1]);
+  }
+  if (chId === "11m4" || chId === "12m3") {
+    const a = randInt(2, 8), p = randInt(3, 7);
+    return makeMCQ(`Derivative d/dx (${a}x^${p}) is:`, `${a*p}x^${p-1}`, [`${a}x^${p-1}`, `${a*p}x^${p}`, `${p}x^${p-1}`]);
+  }
+  if (chId === "12p1") {
+    const c = randInt(2, 12), v = randInt(5, 20);
+    return makeMCQ(`Charge stored on a ${c} μF capacitor charged to ${v} V is:`, `${c * v} μC`, [`${(v/c).toFixed(1)} μC`, `${c + v} μC`, `${0.5*c*v} μC`]);
+  }
+  return null;
+}
+
+function buildRoundQuestions(cls, subj, chObj) {
+  const bank = CHAPTER_BANK[chObj.id] || [];
+  const list = [];
+
+  for (let i = 0; i < QUESTIONS_PER_ROUND; i++) {
+    let qObj = null;
+    const numQ = generateChapterNumerical(chObj.id, i);
+    if (bank.length > 0 && (i % 2 === 0 || !numQ)) {
+      const item = bank[i % bank.length];
+      qObj = makeMCQ(item[0], item[1], item[2]);
+    } else if (numQ) {
+      qObj = numQ;
+    }
+
+    if (!qObj) {
+      const topics = chObj.topic.split(",").map(t => t.trim());
+      const focus = topics[i % topics.length] || chObj.title;
+      const otherChs = (CURRICULUM[cls].subjects[subj] || []).filter(x => x.id !== chObj.id);
+      const distractors = shuffle(otherChs).slice(0, 3).map(x => x.title);
+      while (distractors.length < 3) distractors.push("Unrelated NCERT Unit " + (distractors.length + 1));
+
+      if (i % 2 === 0) {
+        qObj = makeMCQ(
+          `[${chObj.ch}] Which NCERT chapter specifically covers "${focus}"?`,
+          chObj.title,
+          distractors
+        );
+      } else {
+        const otherTopics = otherChs.map(x => x.topic.split(",")[0].trim());
+        const tDistractors = shuffle(otherTopics).slice(0, 3);
+        while (tDistractors.length < 3) tDistractors.push("Thermodynamic Entropy");
+        qObj = makeMCQ(
+          `Which key concept belongs directly to ${chObj.ch} (${chObj.title})?`,
+          focus,
+          tDistractors
+        );
+      }
+    }
+
+    const isTrueClaim = Math.random() > 0.5;
+    const wrongIdx = (qObj.ans + 1) % qObj.opts.length;
+    qObj.swipeClaim = isTrueClaim ? qObj.opts[qObj.ans] : qObj.opts[wrongIdx];
+    qObj.swipeIsTrue = isTrueClaim;
+    list.push(qObj);
+  }
+  return list;
+}
+
+// ==================== DASHBOARD RENDERING ====================
+function selectClass(cls) {
+  state.cls = String(cls);
+  const subjs = Object.keys(CURRICULUM[state.cls].subjects);
+  if (!subjs.includes(state.subject)) state.subject = subjs[0];
+  saveState();
+  renderDashboard();
+}
+
+function selectSubject(subj) {
+  state.subject = subj;
+  saveState();
+  renderSubjectTabs();
+  renderChapters();
+}
+
+function renderDashboard() {
+  document.querySelectorAll(".class-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-cls") === state.cls);
+  });
+
+  const clsLabel = CURRICULUM[state.cls].label;
+  document.getElementById("hdrClassBadge").textContent = clsLabel + " ✎";
+  document.getElementById("dispName").textContent = state.name || "Student Name";
+  document.getElementById("dispMeta").textContent = `${clsLabel} • Roll / Batch: ${state.roll || "Not Set"}`;
+  document.getElementById("statXP").textContent = state.xp;
+  document.getElementById("statStreak").textContent = state.streak + "🔥";
+  document.getElementById("statStars").textContent = state.stars + "⭐";
+  document.getElementById("statSolved").textContent = state.solved;
+
+  let rank = "🌱 Novice";
+  if (state.xp >= 2000) rank = "👑 Board Topper";
+  else if (state.xp >= 800) rank = "🚀 Scholar";
+  else if (state.xp >= 250) rank = "⚡ Achiever";
+  document.getElementById("rankBadge").textContent = rank;
+
+  renderSubjectTabs();
+  renderChapters();
+}
+
+function renderSubjectTabs() {
+  const subjs = Object.keys(CURRICULUM[state.cls].subjects);
+  if (!subjs.includes(state.subject)) state.subject = subjs[0];
+  const icons = { "Science": "🔬", "Physics": "⚛️", "Chemistry": "🧪", "Biology": "🧬", "Maths": "📐", "Social Science": "🌍", "English": "📖" };
+  const wrap = document.getElementById("subjectTabs");
+  wrap.innerHTML = subjs.map(s => `
+    <button class="subj-btn ${s === state.subject ? "active" : ""}" onclick="selectSubject('${s}')">
+      <span>${icons[s] || "📘"}</span><span>${s}</span>
+    </button>
+  `).join("");
+}
+
+function renderChapters() {
+  const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+  const chapters = CURRICULUM[state.cls].subjects[state.subject] || [];
+  const filtered = chapters.filter(c =>
+    !query || c.title.toLowerCase().includes(query) || c.topic.toLowerCase().includes(query) || c.ch.toLowerCase().includes(query)
+  );
+  document.getElementById("chCountBadge").textContent = `${filtered.length} Ch`;
+
+  const grid = document.getElementById("chaptersGrid");
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No matching chapters found.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(c => {
+    const st = state.chStars[c.id] || 0;
+    const starStr = "⭐".repeat(st) + "☆".repeat(3 - st);
+    return `
+      <div class="ch-card">
+        <div class="ch-top">
+          <div>
+            <span class="ch-tag">${c.ch}</span>
+            <div class="ch-title">${c.title}</div>
+            <div class="ch-topic">${c.topic}</div>
+          </div>
+          <div class="ch-stars">${starStr}</div>
+        </div>
+        <div class="mode-btns">
+          <button class="m-btn m-sniper" onclick="startGame('${c.id}','sniper')">🎯 Sniper</button>
+          <button class="m-btn m-boss" onclick="startGame('${c.id}','boss')">🐉 Boss</button>
+          <button class="m-btn m-swipe" onclick="startGame('${c.id}','swipe')">⚡ Swipe</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+// ==================== GAME ENGINE ====================
+let game = {
+  active: false,
+  submitted: false,
+  mode: "sniper",
+  chObj: null,
+  questions: [],
+  qIdx: 0,
+  score: 0,
+  correctCount: 0,
+  attemptedCount: 0,
+  lives: 5,
+  playerHp: 100,
+  bossHp: 100,
+  mistakes: [],
+  rafId: null,
+  timerId: null,
+  bubbles: []
+};
+
+function stopLoops() {
+  if (game.rafId) { cancelAnimationFrame(game.rafId); game.rafId = null; }
+  if (game.timerId) { clearInterval(game.timerId); game.timerId = null; }
+}
+
+function startGame(chId, mode) {
+  if (!state.name || !state.roll) {
+    openProfileModal();
+    return;
+  }
+  const chapters = CURRICULUM[state.cls].subjects[state.subject] || [];
+  const chObj = chapters.find(x => x.id === chId) || chapters[0];
+
+  stopLoops();
+  game = {
+    active: true,
+    submitted: false,
+    mode,
+    chObj,
+    questions: buildRoundQuestions(state.cls, state.subject, chObj),
+    qIdx: 0,
+    score: 0,
+    correctCount: 0,
+    attemptedCount: 0,
+    lives: 5,
+    playerHp: 100,
+    bossHp: 100,
+    mistakes: [],
+    rafId: null,
+    timerId: null,
+    bubbles: []
+  };
+
+  document.getElementById("dashboardView").classList.add("hidden");
+  document.getElementById("arenaView").classList.remove("hidden");
+  document.getElementById("sniperArena").classList.toggle("hidden", mode !== "sniper");
+  document.getElementById("bossArena").classList.toggle("hidden", mode !== "boss");
+  document.getElementById("swipeArena").classList.toggle("hidden", mode !== "swipe");
+
+  const modeLabels = { sniper: "🎯 Concept Sniper", boss: "🐉 Board Boss Battle", swipe: "⚡ Rapid Swipe" };
+  document.getElementById("arenaTitle").textContent = `${chObj.ch}: ${modeLabels[mode]}`;
+  loadQuestion();
+}
+
+function loadQuestion() {
+  if (!game.active) return;
+  stopLoops();
+
+  if (game.qIdx >= QUESTIONS_PER_ROUND || game.lives <= 0 || game.playerHp <= 0 || game.bossHp <= 0) {
+    endGame();
+    return;
+  }
+
+  const cur = game.questions[game.qIdx];
+  document.getElementById("qProgress").textContent = `Question ${game.qIdx + 1} / ${QUESTIONS_PER_ROUND}`;
+  document.getElementById("arenaScore").textContent = `${game.score} XP`;
+  document.getElementById("qText").innerHTML = cur.q;
+
+  if (game.mode === "sniper") {
+    document.getElementById("qStatus").textContent = "❤️".repeat(game.lives) + "🖤".repeat(Math.max(0, 5 - game.lives));
+    spawnSniperBubbles(cur);
+  } else if (game.mode === "boss") {
+    document.getElementById("qStatus").textContent = `Boss HP: ${game.bossHp}%`;
+    renderBossOptions(cur);
+  } else if (game.mode === "swipe") {
+    document.getElementById("qStatus").textContent = `Streak: ${game.correctCount}`;
+    startSwipeCard(cur);
+  }
+}
+
+function spawnSniperBubbles(cur) {
+  const canvas = document.getElementById("sniperCanvas");
+  canvas.innerHTML = "";
+  const h = canvas.clientHeight || 390;
+  const slowSpeed = h / 1200;
+
+  const positions = [
+    { left: "4%", y: -10 },
+    { left: "51%", y: -55 },
+    { left: "4%", y: -105 },
+    { left: "51%", y: -150 }
+  ];
+
+  game.bubbles = cur.opts.map((optText, i) => {
+    const el = document.createElement("div");
+    el.className = "bubble";
+    el.style.left = positions[i].left;
+    el.style.top = positions[i].y + "px";
+    el.innerHTML = optText;
+    el.onclick = () => handleSniperTap(i, el);
+    canvas.appendChild(el);
+    return { el, y: positions[i].y, vy: slowSpeed * (0.95 + (i % 2) * 0.08), idx: i, resolved: false };
+  });
+
+  let lastTime = performance.now();
+  function step(now) {
+    if (!game.active || game.mode !== "sniper") return;
+    const dt = Math.min(40, now - lastTime) / 16.67;
+    lastTime = now;
+
+    let missedCorrect = false;
+    for (const b of game.bubbles) {
+      if (b.resolved) continue;
+      b.y += b.vy * dt;
+      b.el.style.top = b.y + "px";
+      if (b.y > h - 55 && b.idx === cur.ans) {
+        missedCorrect = true;
+      }
+    }
+
+    if (missedCorrect) {
+      game.attemptedCount++;
+      game.lives--;
+      game.mistakes.push({ q: cur.q, correct: cur.opts[cur.ans] });
+      playTone(180, 0.25, "sawtooth");
+      game.qIdx++;
+      loadQuestion();
+      return;
+    }
+    game.rafId = requestAnimationFrame(step);
+  }
+  game.rafId = requestAnimationFrame(step);
+}
+
+function handleSniperTap(optIdx, el) {
+  if (!game.active || game.bubbles.some(b => b.resolved)) return;
+  game.bubbles.forEach(b => b.resolved = true);
+  stopLoops();
+
+  const cur = game.questions[game.qIdx];
+  game.attemptedCount++;
+
+  if (optIdx === cur.ans) {
+    el.classList.add("hit-ok");
+    game.score += 20;
+    game.correctCount++;
+    playTone(620, 0.16, "triangle");
+  } else {
+    el.classList.add("hit-bad");
+    game.lives--;
+    game.mistakes.push({ q: cur.q, correct: cur.opts[cur.ans] });
+    playTone(180, 0.25, "sawtooth");
+  }
+
+  setTimeout(() => {
+    game.qIdx++;
+    loadQuestion();
+  }, 420);
+}
+
+function renderBossOptions(cur) {
+  document.getElementById("playerHpTxt").textContent = game.playerHp + "%";
+  document.getElementById("playerHpBar").style.width = game.playerHp + "%";
+  document.getElementById("bossHpTxt").textContent = game.bossHp + "%";
+  document.getElementById("bossHpBar").style.width = game.bossHp + "%";
+
+  const labels = ["A", "B", "C", "D"];
+  const box = document.getElementById("bossOptions");
+  box.innerHTML = cur.opts.map((opt, i) => `
+    <button class="opt-btn" id="bopt_${i}" onclick="answerBoss(${i})">
+      <span style="background:rgba(34,211,238,0.2);color:var(--cyan);padding:3px 8px;border-radius:7px;">${labels[i]}</span>
+      <span>${opt}</span>
+    </button>
+  `).join("");
+}
+
+function answerBoss(idx) {
+  if (!game.active) return;
+  const cur = game.questions[game.qIdx];
+  const btns = document.querySelectorAll("#bossOptions .opt-btn");
+  btns.forEach(b => b.disabled = true);
+  game.attemptedCount++;
+
+  if (idx === cur.ans) {
+    document.getElementById("bopt_" + idx).classList.add("correct");
+    game.score += 25;
+    game.correctCount++;
+    game.bossHp = Math.max(0, game.bossHp - 2);
+    playTone(660, 0.16, "triangle");
+  } else {
+    document.getElementById("bopt_" + idx).classList.add("wrong");
+    document.getElementById("bopt_" + cur.ans).classList.add("correct");
+    game.playerHp = Math.max(0, game.playerHp - 15);
+    game.mistakes.push({ q: cur.q, correct: cur.opts[cur.ans] });
+    playTone(170, 0.25, "sawtooth");
+  }
+
+  setTimeout(() => {
+    game.qIdx++;
+    loadQuestion();
+  }, 550);
+}
+
+function startSwipeCard(cur) {
+  document.getElementById("swipeClaim").innerHTML = cur.swipeClaim;
+  let sec = 20;
+  document.getElementById("swipeTimer").textContent = `⏱️ ${sec}s`;
+  game.timerId = setInterval(() => {
+    sec--;
+    document.getElementById("swipeTimer").textContent = `⏱️ ${sec}s`;
+    if (sec <= 0) {
+      stopLoops();
+      game.attemptedCount++;
+      game.lives--;
+      game.mistakes.push({ q: cur.q, correct: cur.opts[cur.ans] });
+      game.qIdx++;
+      loadQuestion();
+    }
+  }, 1000);
+}
+
+function answerSwipe(userSaysTrue) {
+  if (!game.active) return;
+  stopLoops();
+  const cur = game.questions[game.qIdx];
+  game.attemptedCount++;
+
+  if (userSaysTrue === cur.swipeIsTrue) {
+    game.score += 15;
+    game.correctCount++;
+    playTone(600, 0.14, "triangle");
+  } else {
+    game.lives--;
+    game.mistakes.push({ q: cur.q, correct: cur.opts[cur.ans] });
+    playTone(180, 0.22, "sawtooth");
+  }
+  game.qIdx++;
+  loadQuestion();
+}
+
+function finishEarly() {
+  if (game.attemptedCount === 0) {
+    abortGame();
+    return;
+  }
+  endGame();
+}
+
+function abortGame() {
+  game.active = false;
+  stopLoops();
+  goHome();
+}
+
+function endGame() {
+  if (!game.active || game.submitted) return;
+  game.active = false;
+  game.submitted = true;
+  stopLoops();
+
+  const acc = game.attemptedCount > 0 ? Math.round((game.correctCount / game.attemptedCount) * 100) : 0;
+  const earnedStars = acc >= 85 ? 3 : acc >= 60 ? 2 : game.correctCount >= 1 ? 1 : 0;
+
+  if (game.attemptedCount > 0) {
+    state.xp += game.score;
+    state.solved += game.correctCount;
+    const prevStar = state.chStars[game.chObj.id] || 0;
+    if (earnedStars > prevStar) {
+      state.stars += (earnedStars - prevStar);
+      state.chStars[game.chObj.id] = earnedStars;
+    }
+    saveState();
+  }
+
+  document.getElementById("sumScore").textContent = game.score + " XP";
+  document.getElementById("sumAcc").textContent = acc + "%";
+  document.getElementById("sumAtt").textContent = `${game.attemptedCount}/${QUESTIONS_PER_ROUND}`;
+  document.getElementById("sumEmoji").textContent = acc >= 80 ? "🏆" : acc >= 50 ? "🎯" : "📚";
+  document.getElementById("sumTitle").textContent = acc >= 80 ? "Outstanding Board Prep!" : "Practice Round Complete!";
+
+  if (game.mistakes.length > 0) {
+    document.getElementById("mistakesBox").classList.remove("hidden");
+    document.getElementById("mistakesList").innerHTML = game.mistakes.slice(0, 15).map(m => `
+      <div class="mistake-item">
+        <div style="font-weight:700;margin-bottom:3px;">${m.q}</div>
+        <div style="color:#34d399;font-weight:800;">✓ Correct: ${m.correct}</div>
+      </div>
+    `).join("");
+  } else {
+    document.getElementById("mistakesBox").classList.add("hidden");
+  }
+
+  document.getElementById("summaryModal").classList.remove("hidden");
+  syncScoreToGoogleSheet(acc);
+}
+
+function syncScoreToGoogleSheet(acc) {
+  const statusEl = document.getElementById("syncStatus");
+  if (game.attemptedCount === 0) {
+    statusEl.textContent = "Not Synced (0 Questions Attempted)";
+    statusEl.style.color = "#94a3b8";
+    return;
+  }
+
+  const clsLabel = CURRICULUM[state.cls].label;
+  const modeMap = { sniper: "Concept Sniper", boss: "Board Boss Battle", swipe: "Rapid Swipe" };
+  const fd = new URLSearchParams();
+  fd.append(FORM_ENTRIES.name, state.name);
+  fd.append(FORM_ENTRIES.roll, `[${clsLabel}] ${state.roll}`);
+  fd.append(FORM_ENTRIES.subject, state.subject);
+  fd.append(FORM_ENTRIES.chapter, `${game.chObj.ch}: ${game.chObj.title}`);
+  fd.append(FORM_ENTRIES.mode, modeMap[game.mode] || game.mode);
+  fd.append(FORM_ENTRIES.score, String(game.score));
+  fd.append(FORM_ENTRIES.accuracy, `${acc}%`);
+
+  fetch(FORM_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: fd.toString()
+  }).then(() => {
+    statusEl.textContent = "✅ Score Synced to Teacher Google Sheet!";
+    statusEl.style.color = "#34d399";
+  }).catch(() => {
+    statusEl.textContent = "⚠️ Saved Locally (Check Internet)";
+    statusEl.style.color = "#fbbf24";
+  });
+}
+
+function closeSummary() {
+  document.getElementById("summaryModal").classList.add("hidden");
+  goHome();
+}
+
+function goHome() {
+  document.getElementById("arenaView").classList.add("hidden");
+  document.getElementById("dashboardView").classList.remove("hidden");
+  renderDashboard();
+}
+
+function shareWhatsApp() {
+  const clsLabel = CURRICULUM[state.cls].label;
+  const text = `🎓 *TIWARI CLASSES • RK Patel Science School*
+Student: *${state.name}* (${clsLabel} - ${state.roll})
+Chapter: *${game.chObj.ch} - ${game.chObj.title}*
+Score: *${game.score} XP* | Attempted: *${game.attemptedCount}/${QUESTIONS_PER_ROUND}*`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+}
+
+function openProfileModal() {
+  document.getElementById("inpName").value = state.name || "";
+  document.getElementById("inpClass").value = state.cls || "10";
+  document.getElementById("inpRoll").value = state.roll || "";
+  document.getElementById("profileModal").classList.remove("hidden");
+}
+
+function saveProfile() {
+  const n = document.getElementById("inpName").value.trim();
+  const c = document.getElementById("inpClass").value;
+  const r = document.getElementById("inpRoll").value.trim();
+  if (!n || !r) {
+    alert("Please enter both Student Name and Roll No. / Batch.");
+    return;
+  }
+  state.name = n;
+  state.cls = c;
+  state.roll = r;
+  const subjs = Object.keys(CURRICULUM[state.cls].subjects);
+  if (!subjs.includes(state.subject)) state.subject = subjs[0];
+  saveState();
+  document.getElementById("profileModal").classList.add("hidden");
+  renderDashboard();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderDashboard();
+  if (!state.name || !state.roll) openProfileModal();
+});
+</script>
+</body>
+</html>
