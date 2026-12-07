@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>TIWARI CLASSES • NCERT Board Exam Learning Arcade (Classes 9–12)</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --surface: #0f172a;
+    --surface2: #1e293b;
+    --border: rgba(148, 163, 184, 0.2);
+    --cyan: #22d3ee;
+    --blue: #3b82f6;
+    --purple: #a855f7;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.14) 0%, transparent 45%),
+      radial-gradient(circle at 85% 85%, rgba(34, 211, 238, 0.14) 0%, transparent 45%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+    overflow-x: hidden;
+  }
+  .hidden { display: none !important; }
+  sub { font-size: 0.72em; vertical-align: baseline; position: relative; bottom: -0.22em; }
+  sup { font-size: 0.72em; vertical-align: baseline; position: relative; top: -0.42em; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(7, 11, 20, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px;
+  }
+  .hdr-inner {
+    max-width: 560px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; cursor: pointer; min-width: 0; }
+  .brand-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .brand-title { font-weight: 900; font-size: 14px; letter-spacing: 0.6px; color: var(--cyan); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-sub { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hdr-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .icon-btn {
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--text); border-radius: 10px; padding: 7px 10px;
+    font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .icon-btn:active { transform: scale(0.95); }
+
+  /* Main Container */
+  main { flex: 1; width: 100%; max-width: 560px; margin: 0 auto; padding: 12px; }
+  .card {
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 13px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+  .stack > * + * { margin-top: 11px; }
+
+  /* Class Tabs */
+  .class-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+    background: #04070e; padding: 5px; border-radius: 14px; border: 1px solid var(--border);
+  }
+  .cls-tab {
+    border: none; border-radius: 10px; padding: 8px 4px;
+    font-size: 11px; font-weight: 800; cursor: pointer;
+    background: transparent; color: var(--muted); transition: 0.15s;
+  }
+  .cls-tab.active {
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    color: #04070e; box-shadow: 0 2px 10px rgba(34, 211, 238, 0.35);
+  }
+
+  /* Profile Bar */
+  .prof-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .prof-left { display: flex; align-items: center; gap: 9px; min-width: 0; cursor: pointer; }
+  .avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--cyan));
+    display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0;
+  }
+  .prof-name { font-size: 14px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .edit-pill { font-size: 10px; background: var(--surface2); color: var(--cyan); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border); margin-left: 4px; }
+  .prof-meta { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rank-pill {
+    font-size: 11px; font-weight: 800; padding: 5px 9px; border-radius: 10px;
+    background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4); color: #fcd34d; flex-shrink: 0;
+  }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
+  .stat-box { background: #060a14; border: 1px solid var(--border); border-radius: 10px; padding: 6px 4px; }
+  .stat-lbl { font-size: 9px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .stat-val { font-size: 14px; font-weight: 900; margin-top: 1px; }
+
+  /* Subject Pills */
+  .subj-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .subj-row::-webkit-scrollbar { display: none; }
+  .subj-pill {
+    flex-shrink: 0; border-radius: 11px; padding: 8px 12px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    background: var(--surface); color: #cbd5e1; border: 1px solid var(--border);
+  }
+  .subj-pill.active {
+    background: linear-gradient(135deg, var(--purple), var(--blue));
+    color: #fff; border-color: var(--cyan); font-weight: 800;
+  }
+
+  /* Search */
+  .search-row { display: flex; gap: 7px; align-items: center; }
+  .search-input {
+    flex: 1; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 11px; padding: 9px 12px; color: #fff; font-size: 12px; outline: none;
+  }
+  .search-input:focus { border-color: var(--cyan); }
+  .ch-count {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--cyan); font-size: 11px; font-weight: 800; padding: 9px 11px; border-radius: 11px; flex-shrink: 0;
+  }
+
+  /* Chapter Cards */
+  .ch-card { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 12px; }
+  .ch-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; cursor: pointer; }
+  .ch-left { display: flex; gap: 9px; min-width: 0; }
+  .ch-num {
+    width: 34px; height: 34px; border-radius: 9px; background: #060a14;
+    border: 1px solid var(--border); color: var(--cyan); font-size: 12px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .ch-title { font-size: 13px; font-weight: 800; color: #fff; line-height: 1.3; }
+  .ch-tag { font-size: 11px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ch-stars { font-size: 11px; flex-shrink: 0; letter-spacing: -1px; }
+  .mode-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(148,163,184,0.12); }
+  .m-btn {
+    border-radius: 9px; padding: 7px 4px; font-size: 11px; font-weight: 800; cursor: pointer;
+    text-align: center; border: 1px solid transparent;
+  }
+  .m-btn:active { transform: scale(0.96); }
+  .m-sniper { background: rgba(34, 211, 238, 0.14); border-color: rgba(34, 211, 238, 0.35); color: #67e8f9; }
+  .m-boss { background: rgba(168, 85, 247, 0.14); border-color: rgba(168, 85, 247, 0.35); color: #d8b4fe; }
+  .m-swipe { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.35); color: #6ee7b7; }
+
+  /* Game HUD & Arena */
+  .hud-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .pill-badge { padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; }
+
+  /* Sniper Falling Field */
+  .sniper-field {
+    position: relative; height: 260px; border-radius: 16px;
+    background: radial-gradient(ellipse at bottom, rgba(34, 211, 238, 0.15) 0%, #050811 80%);
+    border: 2px solid rgba(34, 211, 238, 0.35); overflow: hidden;
+  }
+  .falling-card {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    width: 92%; background: rgba(15, 23, 42, 0.96);
+    border: 2px solid var(--cyan); border-radius: 14px; padding: 11px;
+    text-align: center; box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+  }
+  .danger-zone {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 28px;
+    background: linear-gradient(to top, rgba(244, 63, 94, 0.3), transparent);
+    border-top: 1px dashed rgba(244, 63, 94, 0.65);
+    display: flex; align-items: center; justify-content: center; font-size: 12px;
+  }
+  .laser-beam {
+    position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+    width: 4px; height: 185px; background: linear-gradient(to top, var(--cyan), #fff, var(--purple));
+    box-shadow: 0 0 12px var(--cyan); border-radius: 4px;
+  }
+
+  /* Answer Grids */
+  .ans-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ans-grid-1 { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .opt-btn {
+    background: var(--surface); border: 1.5px solid rgba(34, 211, 238, 0.35);
+    color: #fff; border-radius: 13px; padding: 12px 10px;
+    font-size: 13px; font-weight: 700; cursor: pointer; text-align: center; line-height: 1.3;
+  }
+  .opt-btn:active { transform: scale(0.97); }
+  .opt-btn.left-align { text-align: left; display: flex; align-items: center; gap: 9px; border-color: rgba(168, 85, 247, 0.4); }
+  .opt-letter {
+    width: 24px; height: 24px; border-radius: 7px; background: rgba(168, 85, 247, 0.22);
+    color: #d8b4fe; font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .opt-ok { background: #065f46 !important; border-color: #34d399 !important; }
+  .opt-bad { background: #881337 !important; border-color: #fb7185 !important; }
+
+  /* Boss Battle */
+  .fighters-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fighter-box { background: #060a14; border: 1px solid var(--border); border-radius: 13px; padding: 10px; text-align: center; }
+  .hp-track { width: 100%; height: 8px; background: #1e293b; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .hp-fill-p { height: 100%; background: linear-gradient(90deg, var(--emerald), var(--cyan)); transition: width 0.25s; }
+  .hp-fill-e { height: 100%; background: linear-gradient(90deg, var(--rose), var(--amber)); transition: width 0.25s; }
+  .battle-log {
+    margin-top: 9px; background: #050811; border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 10px; font-size: 12px; text-align: center; color: #bae6fd; min-height: 38px;
+  }
+
+  /* Rapid Swipe */
+  .swipe-card {
+    min-height: 205px; border-radius: 22px; padding: 22px 16px;
+    border: 2px solid rgba(34, 211, 238, 0.4);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; transition: transform 0.2s ease, opacity 0.2s ease; touch-action: pan-y;
+  }
+  .swipe-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn-false {
+    background: linear-gradient(135deg, #e11d48, #be123c); color: #fff; border: none;
+    border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 900; cursor: pointer;
+  }
+  .btn-true {
+    background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none;
+    border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 900; cursor: pointer;
+  }
+
+  /* Result & Modals */
+  .sync-banner {
+    margin: 10px 0; padding: 9px 12px; border-radius: 11px;
+    font-size: 12px; font-weight: 800; text-align: center;
+  }
+  .sync-ok { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+  .sync-skip { background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.45); color: #fcd34d; }
+  .res-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 11px 0; }
+  .action-btn {
+    width: 100%; border: none; border-radius: 13px; padding: 12px;
+    font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 7px;
+  }
+  .action-btn:active { transform: scale(0.98); }
+
+  /* Modal Overlay */
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(4, 7, 14, 0.9); backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-box {
+    width: 100%; max-width: 390px; background: var(--surface);
+    border: 1.5px solid rgba(34, 211, 238, 0.45); border-radius: 22px; padding: 18px;
+  }
+  .field-lbl { display: block; font-size: 10px; font-weight: 800; color: var(--cyan); text-transform: uppercase; margin: 10px 0 4px; }
+  .text-in {
+    width: 100%; background: #060a14; border: 1px solid var(--border);
+    border-radius: 11px; padding: 10px 12px; color: #fff; font-size: 13px; font-weight: 600; outline: none;
+  }
+  .text-in:focus { border-color: var(--cyan); }
+  .m-cls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .m-cls-btn {
+    background: #060a14; border: 1px solid var(--border); color: #cbd5e1;
+    border-radius: 10px; padding: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .m-cls-btn.active { background: linear-gradient(135deg, var(--cyan), var(--blue)); color: #04070e; font-weight: 800; border-color: transparent; }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-4px); }
+  }
+  .shake { animation: shake 0.32s ease-in-out; }
+
+  footer {
+    text-align: center; padding: 10px; font-size: 10px; color: var(--muted);
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-inner">
+    <div class="brand" onclick="goDashboard()">
+      <div class="brand-logo">🎓</div>
+      <div style="min-width:0;">
+        <div class="brand-title">TIWARI CLASSES</div>
+        <div class="brand-sub">RK Patel Science School • Kadi, Gujarat</div>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button id="btn-home" class="icon-btn hidden" onclick="goDashboard()">🏠 Home</button>
+      <button class="icon-btn" style="color:var(--cyan);" onclick="openLoginModal(false)">
+        <span id="hdr-cls">Class 10</span> ✎
+      </button>
+      <button class="icon-btn" style="color:var(--amber);" onclick="toggleSound()">
+        <span id="snd-icon">🔊</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+  <section id="view-dash" class="stack">
+    <div class="class-grid">
+      <button class="cls-tab" data-cls="9" onclick="selectClass('9')">Class 9</button>
+      <button class="cls-tab" data-cls="10" onclick="selectClass('10')">Class 10</button>
+      <button class="cls-tab" data-cls="11" onclick="selectClass('11')">11th Sci</button>
+      <button class="cls-tab" data-cls="12" onclick="selectClass('12')">12th Sci</button>
+    </div>
+
+    <div class="card">
+      <div class="prof-top">
+        <div class="prof-left" onclick="openLoginModal(false)">
+          <div class="avatar">🧑‍🚀</div>
+          <div style="min-width:0;">
+            <div>
+              <span id="dash-name" class="prof-name">Student Name</span>
+              <span class="edit-pill">Edit</span>
+            </div>
+            <div id="dash-meta" class="prof-meta">Class 10 • Roll / Batch: Not Set</div>
+          </div>
+        </div>
+        <div id="dash-rank" class="rank-pill">🌱 Novice</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-lbl">Total XP</div><div id="dash-xp" class="stat-val" style="color:var(--amber);">0</div></div>
+        <div class="stat-box"><div class="stat-lbl">Streak</div><div class="stat-val" style="color:#fb923c;"><span id="dash-streak">1</span>🔥</div></div>
+        <div class="stat-box"><div class="stat-lbl">Stars</div><div class="stat-val" style="color:#fde047;"><span id="dash-stars">0</span>⭐</div></div>
+        <div class="stat-box"><div class="stat-lbl">Solved</div><div id="dash-solved" class="stat-val" style="color:var(--emerald);">0</div></div>
+      </div>
+    </div>
+
+    <div id="subj-pills" class="subj-row"></div>
+
+    <div class="search-row">
+      <input type="text" id="ch-search" class="search-input" oninput="renderChapters()" placeholder="Search chapter name or NCERT topic...">
+      <div id="ch-count" class="ch-count">13 Ch</div>
+    </div>
+
+    <div id="ch-list" class="stack" style="padding-bottom:20px;"></div>
+  </section>
+
+  <!-- ==================== VIEW 2: CONCEPT SNIPER ==================== -->
+  <section id="view-sniper" class="stack hidden">
+    <div class="card hud-bar">
+      <div id="snp-lives" style="font-size:15px;">❤️❤️❤️</div>
+      <span id="snp-combo" class="pill-badge" style="background:rgba(245,158,11,0.18);color:#fcd34d;border:1px solid rgba(245,158,11,0.4);">1x COMBO</span>
+      <div style="text-align:right;">
+        <div style="font-size:9px;color:var(--muted);font-weight:700;">SCORE</div>
+        <div id="snp-score" style="font-size:15px;font-weight:900;color:var(--cyan);">0</div>
+      </div>
+    </div>
+
+    <div id="snp-arena" class="sniper-field">
+      <div style="position:absolute;top:8px;left:11px;font-size:11px;font-weight:800;color:var(--muted);z-index:5;">
+        WAVE <span id="snp-wave" style="color:var(--cyan);">1/10</span>
+      </div>
+      <div id="snp-feedback" style="position:absolute;top:8px;right:11px;font-size:11px;font-weight:800;z-index:5;"></div>
+
+      <div id="snp-target" class="falling-card" style="top:30px;">
+        <div id="snp-tag" style="font-size:10px;font-weight:800;color:#d8b4fe;text-transform:uppercase;margin-bottom:3px;">NCERT Target</div>
+        <div id="snp-q" style="font-size:14px;font-weight:800;color:#fff;line-height:1.35;">Loading...</div>
+      </div>
+
+      <div id="snp-laser" class="laser-beam hidden"></div>
+      <div class="danger-zone">🚀</div>
+    </div>
+
+    <div id="snp-opts" class="ans-grid-2"></div>
+  </section>
+
+  <!-- ==================== VIEW 3: BOARD BOSS BATTLE ==================== -->
+  <section id="view-boss" class="stack hidden">
+    <div id="boss-stage" class="card">
+      <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:8px;">
+        <span>ROUND <span id="boss-rnd" style="color:#fff;">1</span>/10</span>
+        <span style="color:var(--amber);">XP: <span id="boss-xp">0</span></span>
+      </div>
+      <div class="fighters-grid">
+        <div id="f-player" class="fighter-box">
+          <div style="font-size:24px;">🧑‍🎓</div>
+          <div id="boss-pname" style="font-size:12px;font-weight:800;color:var(--cyan);margin-top:3px;">Student</div>
+          <div class="hp-track"><div id="hp-p-bar" class="hp-fill-p" style="width:100%;"></div></div>
+          <div style="font-size:10px;font-weight:800;color:#6ee7b7;margin-top:4px;"><span id="hp-p-txt">100</span>/100 HP</div>
+        </div>
+        <div id="f-enemy" class="fighter-box">
+          <div id="boss-emoji" style="font-size:24px;">🧬</div>
+          <div id="boss-ename" style="font-size:12px;font-weight:800;color:#fda4af;margin-top:3px;">Dr. Catalyst</div>
+          <div class="hp-track"><div id="hp-e-bar" class="hp-fill-e" style="width:100%;"></div></div>
+          <div style="font-size:10px;font-weight:800;color:#fda4af;margin-top:4px;"><span id="hp-e-txt">100</span>/100 HP</div>
+        </div>
+      </div>
+      <div id="boss-log" class="battle-log">Answer correctly to strike the Boss!</div>
+    </div>
+
+    <div class="card">
+      <div id="boss-tag" style="font-size:10px;font-weight:800;color:#d8b4fe;text-transform:uppercase;margin-bottom:4px;">NCERT Challenge</div>
+      <div id="boss-q" style="font-size:14px;font-weight:800;color:#fff;line-height:1.4;">Loading...</div>
+    </div>
+
+    <div id="boss-opts" class="ans-grid-1"></div>
+  </section>
+
+  <!-- ==================== VIEW 4: 60s RAPID SWIPE ==================== -->
+  <section id="view-swipe" class="stack hidden">
+    <div class="card hud-bar">
+      <span style="font-size:15px;font-weight:900;color:var(--amber);">⏱ <span id="swp-time">60</span>s</span>
+      <span style="font-size:12px;font-weight:800;color:#fb923c;">STREAK: <span id="swp-streak">0</span>🔥</span>
+      <span style="font-size:13px;font-weight:900;color:var(--cyan);">XP: <span id="swp-xp">0</span></span>
+    </div>
+
+    <div id="swp-card" class="card swipe-card">
+      <span id="swp-tag" style="font-size:10px;font-weight:800;color:var(--cyan);background:#060a14;padding:4px 10px;border-radius:99px;border:1px solid var(--border);margin-bottom:12px;">NCERT Fact Check</span>
+      <div id="swp-text" style="font-size:16px;font-weight:800;color:#fff;line-height:1.45;">Loading...</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:14px;">← Swipe Left: FALSE &nbsp;|&nbsp; Swipe Right: TRUE →</div>
+    </div>
+
+    <div id="swp-info" class="card" style="padding:9px 12px;font-size:12px;font-weight:700;text-align:center;color:#cbd5e1;min-height:40px;">
+      Tap FALSE or TRUE below (or swipe the card)!
+    </div>
+
+    <div class="swipe-btns">
+      <button class="btn-false" onclick="answerSwipe(false)">✕ FALSE</button>
+      <button class="btn-true" onclick="answerSwipe(true)">✓ TRUE</button>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 5: GAME OVER & SUMMARY ==================== -->
+  <section id="view-result" class="stack hidden" style="padding-bottom:24px;">
+    <div class="card" style="text-align:center;border:1.5px solid rgba(245,158,11,0.5);">
+      <div style="font-size:34px;margin-bottom:4px;">🏆</div>
+      <h2 id="res-title" style="font-size:18px;font-weight:900;color:#fff;">SESSION COMPLETE!</h2>
+      <p id="res-sub" style="font-size:12px;color:var(--cyan);font-weight:700;margin-top:2px;">Class 10 • Science</p>
+      <div id="res-stars" style="font-size:24px;margin:6px 0;letter-spacing:3px;">⭐⭐⭐</div>
+
+      <div id="res-sync-badge" class="sync-banner sync-ok">✓ Score Saved to Teacher Sheet</div>
+
+      <div class="res-metrics">
+        <div class="stat-box"><div class="stat-lbl">Score</div><div id="res-xp" class="stat-val" style="color:var(--amber);">+120</div></div>
+        <div class="stat-box"><div class="stat-lbl">Accuracy</div><div id="res-acc" class="stat-val" style="color:var(--emerald);">90%</div></div>
+        <div class="stat-box"><div class="stat-lbl">Rank</div><div id="res-rank" class="stat-val" style="color:#d8b4fe;font-size:12px;">Scholar</div></div>
+      </div>
+
+      <button class="action-btn" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;" onclick="copyWhatsAppScore()">
+        📲 Share Score on WhatsApp
+      </button>
+      <div id="wa-copied" class="hidden" style="font-size:11px;font-weight:800;color:#6ee7b7;margin-top:5px;">
+        ✅ Scorecard copied! Paste it in your Class WhatsApp Group!
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+        <button class="action-btn" style="margin-top:0;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04070e;" onclick="replayCurrentGame()">
+          🔀 Play Again (New Qs)
+        </button>
+        <button class="action-btn" style="margin-top:0;background:var(--surface2);color:#fff;border:1px solid var(--border);" onclick="goDashboard()">
+          📚 All Chapters
+        </button>
+      </div>
+    </div>
+
+    <div id="mistakes-card" class="card hidden" style="border-color:rgba(244,63,94,0.45);">
+      <div style="font-size:12px;font-weight:900;color:#fda4af;margin-bottom:8px;">
+        📖 MISTAKES REVISION (<span id="mistakes-cnt">0</span>)
+      </div>
+      <div id="mistakes-list" class="stack"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== STUDENT PROFILE MODAL ==================== -->
+<div id="login-modal" class="modal-bg hidden">
+  <div class="modal-box">
+    <div style="text-align:center;margin-bottom:8px;">
+      <div style="font-size:28px;">🪪</div>
+      <h3 style="font-size:15px;font-weight:900;color:#fff;margin-top:3px;">STUDENT BOARD LOGIN</h3>
+      <p style="font-size:11px;color:var(--cyan);font-weight:700;">TIWARI CLASSES • RK Patel Science School</p>
+    </div>
+
+    <label class="field-lbl">Select Your Class *</label>
+    <div class="m-cls-grid">
+      <button type="button" class="m-cls-btn" data-mc="9" onclick="pickModalClass('9')">📘 Class 9</button>
+      <button type="button" class="m-cls-btn" data-mc="10" onclick="pickModalClass('10')">📗 Class 10</button>
+      <button type="button" class="m-cls-btn" data-mc="11" onclick="pickModalClass('11')">🔬 11th Science</button>
+      <button type="button" class="m-cls-btn" data-mc="12" onclick="pickModalClass('12')">🚀 12th Science</button>
+    </div>
+
+    <label class="field-lbl">Student Full Name *</label>
+    <input type="text" id="in-name" class="text-in" maxlength="30" placeholder="e.g., Aman Patel">
+
+    <label class="field-lbl">Roll No. / Batch *</label>
+    <input type="text" id="in-roll" class="text-in" maxlength="25" placeholder="e.g., Roll 12 / Batch A">
+
+    <p id="login-err" class="hidden" style="color:#fb7185;font-size:11px;font-weight:800;text-align:center;margin-top:8px;">
+      Please enter Student Name, Roll/Batch & Class!
+    </p>
+
+    <div style="display:flex;gap:8px;margin-top:14px;">
+      <button id="btn-cancel-login" class="action-btn" style="margin-top:0;background:var(--surface2);color:#cbd5e1;" onclick="closeLoginModal()">Cancel</button>
+      <button class="action-btn" style="margin-top:0;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04070e;" onclick="saveLogin()">Start Learning 🚀</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong style="color:var(--cyan);">TIWARI CLASSES</strong> • RK Patel Science School (Kadi, Gujarat) • NCERT Board Exam Arcade
+</footer>
+
+<script>
+/* =========================================================================
+   1. GOOGLE FORM SYNC ENDPOINT & HARDCODED ENTRY IDS (SINGLE TRANSPORT)
+   ========================================================================= */
+const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf7c31O8tPvheDrmx_2aZbNOlNwxE2a67CERh4jQs89bDe8kA/formResponse";
+const FORM_ENTRIES = {
+  name: "entry.653188613",
+  roll: "entry.126604195",
+  subject: "entry.1036229100",
+  chapter: "entry.605855115",
+  mode: "entry.157632327",
+  score: "entry.981370334",
+  accuracy: "entry.1375610600"
+};
+
+/* =========================================================================
+   2. COMPLETE RATIONALIZED CBSE NCERT SYLLABUS (CLASSES 9, 10, 11, 12)
+   ========================================================================= */
+const CLASS_LABELS = { "9": "Class 9", "10": "Class 10", "11": "11th Science", "12": "12th Science" };
+
+const SYLLABUS = {
+  "9": {
+    science: {
+      label: "Science", icon: "🧪", boss: "Dr. Atom", emoji: "⚛️",
+      chapters: [
+        { id: "9s1", num: 1, title: "Matter in Our Surroundings", tag: "States of Matter, Evaporation & Kelvin Scale" },
+        { id: "9s2", num: 2, title: "Is Matter Around Us Pure?", tag: "Solutions, Colloids, Tyndall Effect & Mixtures" },
+        { id: "9s3", num: 3, title: "Atoms and Molecules", tag: "Laws of Chemical Combination, Mole & Molar Mass" },
+        { id: "9s4", num: 4, title: "Structure of the Atom", tag: "Bohr's Model, Valency, Isotopes & Isobars" },
+        { id: "9s5", num: 5, title: "The Fundamental Unit of Life", tag: "Cell Organelles, Osmosis, Mitochondria & Lysosomes" },
+        { id: "9s6", num: 6, title: "Tissues", tag: "Meristematic, Parenchyma, Xylem, Phloem & Animal Tissues" },
+        { id: "9s7", num: 7, title: "Motion", tag: "Velocity, Acceleration & Equations of Motion" },
+        { id: "9s8", num: 8, title: "Force and Laws of Motion", tag: "Inertia, F = ma, Momentum & Conservation" },
+        { id: "9s9", num: 9, title: "Gravitation", tag: "Universal Law, Free Fall, Buoyancy & Archimedes' Principle" },
+        { id: "9s10", num: 10, title: "Work and Energy", tag: "Work Done, Kinetic & Potential Energy, Power" },
+        { id: "9s11", num: 11, title: "Sound", tag: "Longitudinal Waves, v = λν, Echo & Ultrasound" },
+        { id: "9s12", num: 12, title: "Improvement in Food Resources", tag: "Kharif/Rabi Crops, Fertilizers, Dairy & Poultry" }
+      ]
+    },
+    math: {
+      label: "Mathematics", icon: "📐", boss: "Prof. Euclid", emoji: "📏",
+      chapters: [
+        { id: "9m1", num: 1, title: "Number Systems", tag: "Irrational Numbers, Laws of Exponents & Rationalisation" },
+        { id: "9m2", num: 2, title: "Polynomials", tag: "Zeroes, Remainder/Factor Theorem & Identities" },
+        { id: "9m3", num: 3, title: "Coordinate Geometry", tag: "Cartesian Plane, Quadrants, Abscissa & Ordinate" },
+        { id: "9m4", num: 4, title: "Linear Equations in Two Variables", tag: "ax + by + c = 0 & Solutions on Graph" },
+        { id: "9m5", num: 5, title: "Introduction to Euclid's Geometry", tag: "Euclid's Axioms, Postulates & Definitions" },
+        { id: "9m6", num: 6, title: "Lines and Angles", tag: "Linear Pair, Vertically Opposite & Parallel Lines" },
+        { id: "9m7", num: 7, title: "Triangles", tag: "SAS, ASA, SSS, RHS Congruence & Inequalities" },
+        { id: "9m8", num: 8, title: "Quadrilaterals", tag: "Parallelogram Properties & Mid-Point Theorem" },
+        { id: "9m9", num: 9, title: "Circles", tag: "Equal Chords, Angle at Centre & Cyclic Quadrilaterals" },
+        { id: "9m10", num: 10, title: "Heron's Formula", tag: "Semi-perimeter s & Area of Triangle" },
+        { id: "9m11", num: 11, title: "Surface Areas and Volumes", tag: "Right Circular Cone, Sphere & Hemisphere" },
+        { id: "9m12", num: 12, title: "Statistics", tag: "Bar Graphs, Histograms & Frequency Polygons" }
+      ]
+    },
+    sst: {
+      label: "Social Science", icon: "🌍", boss: "Grand Chronos", emoji: "🏛️",
+      chapters: [
+        { id: "9h1", num: 1, title: "The French Revolution", tag: "History • Bastille 1789, Estates General & Jacobins" },
+        { id: "9h2", num: 2, title: "Socialism in Europe and the Russian Revolution", tag: "History • Bolsheviks, Lenin & 1917 Revolution" },
+        { id: "9h3", num: 3, title: "Nazism and the Rise of Hitler", tag: "History • Weimar Republic, Enabling Act 1933 & Holocaust" },
+        { id: "9h4", num: 4, title: "Forest Society and Colonialism", tag: "History • Scientific Forestry, Bastar & Java" },
+        { id: "9h5", num: 5, title: "Pastoralists in the Modern World", tag: "History • Gujjar Bakarwals, Gaddi, Raikas & Maasai" },
+        { id: "9g1", num: 6, title: "India – Size and Location", tag: "Geography • Tropic of Cancer & Standard Meridian 82°30'E" },
+        { id: "9g2", num: 7, title: "Physical Features of India", tag: "Geography • Himalayas, Northern Plains & Peninsular Plateau" },
+        { id: "9g3", num: 8, title: "Drainage", tag: "Geography • Indus, Ganga, Brahmaputra & Peninsular Rivers" },
+        { id: "9g4", num: 9, title: "Climate", tag: "Geography • Monsoon Mechanism, El Nino & Loo" },
+        { id: "9g5", num: 10, title: "Natural Vegetation and Wildlife", tag: "Geography • Evergreen, Deciduous & Mangrove Forests" },
+        { id: "9g6", num: 11, title: "Population", tag: "Geography • Census, Density, Sex Ratio & Literacy" },
+        { id: "9p1", num: 12, title: "What is Democracy? Why Democracy?", tag: "Civics • Free Elections & Rule of Law" },
+        { id: "9p2", num: 13, title: "Constitutional Design", tag: "Civics • Constituent Assembly & Preamble" },
+        { id: "9p3", num: 14, title: "Electoral Politics", tag: "Civics • Reserved Constituencies, EVM & ECI" },
+        { id: "9p4", num: 15, title: "Working of Institutions", tag: "Civics • Parliament, PM, President & Judiciary" },
+        { id: "9p5", num: 16, title: "Democratic Rights", tag: "Civics • 6 Fundamental Rights & Writs" },
+        { id: "9e1", num: 17, title: "The Story of Village Palampur & People as Resource", tag: "Economics • Production Factors & Human Capital" },
+        { id: "9e2", num: 18, title: "Poverty as a Challenge & Food Security in India", tag: "Economics • Poverty Line, PDS & Buffer Stock" }
+      ]
+    },
+    english: {
+      label: "English", icon: "✒️", boss: "Lord Wordsmith", emoji: "📜",
+      chapters: [
+        { id: "9en1", num: 1, title: "Beehive: The Fun They Had & The Sound of Music", tag: "Prose • Margie, Tommy, Evelyn Glennie & Bismillah Khan" },
+        { id: "9en2", num: 2, title: "Beehive: The Little Girl & A Truly Beautiful Mind", tag: "Prose • Kezia, Albert Einstein & Snake and the Mirror" },
+        { id: "9en3", num: 3, title: "Beehive: My Childhood, Reach for the Top & Kathmandu", tag: "Prose • APJ Abdul Kalam, Santosh Yadav & If I Were You" },
+        { id: "9en4", num: 4, title: "Beehive Poetry: Road Not Taken, Wind & Rain on the Roof", tag: "Poetry • Robert Frost, Subramania Bharati & Coates Kinney" },
+        { id: "9en5", num: 5, title: "Beehive Poetry: Innisfree, Legend of Northland & No Men Are Foreign", tag: "Poetry • W.B. Yeats, Phoebe Cary & James Kirkup" },
+        { id: "9en6", num: 6, title: "Moments: The Lost Child, Toto & Iswaran the Storyteller", tag: "Supp. Reader • Mulk Raj Anand, Ruskin Bond & R.K. Laxman" },
+        { id: "9en7", num: 7, title: "Moments: In the Kingdom of Fools & The Happy Prince", tag: "Supp. Reader • A.K. Ramanujan & Oscar Wilde" },
+        { id: "9en8", num: 8, title: "Moments: The Last Leaf, A House Is Not a Home & The Beggar", tag: "Supp. Reader • O. Henry, Zan Gaudioso & Anton Chekhov" },
+        { id: "9en9", num: 9, title: "Grammar: Tenses, Modals & Subject-Verb Concord", tag: "Board Grammar • Gap-Filling & Tense Consistency" },
+        { id: "9en10", num: 10, title: "Grammar: Reported Speech, Determiners & Clauses", tag: "Board Grammar • Direct-Indirect Transformations" }
+      ]
+    }
+  },
+  "10": {
+    science: {
+      label: "Science", icon: "🧪", boss: "Dr. Catalyst", emoji: "🧬",
+      chapters: [
+        { id: "10s1", num: 1, title: "Chemical Reactions and Equations", tag: "Balancing, Redox, Decomposition & Corrosion" },
+        { id: "10s2", num: 2, title: "Acids, Bases and Salts", tag: "pH Scale, Chlor-Alkali, Baking/Washing Soda & POP" },
+        { id: "10s3", num: 3, title: "Metals and Non-metals", tag: "Reactivity Series, Roasting, Calcination & Alloys" },
+        { id: "10s4", num: 4, title: "Carbon and its Compounds", tag: "Homologous Series, Functional Groups, Ethanol & Soap" },
+        { id: "10s5", num: 5, title: "Life Processes", tag: "Nutrition, Respiration, Heart & Nephron" },
+        { id: "10s6", num: 6, title: "Control and Coordination", tag: "Neuron, Synapse, Reflex Arc, Brain & Phytohormones" },
+        { id: "10s7", num: 7, title: "How do Organisms Reproduce?", tag: "Asexual Modes, Flower & Human Reproduction" },
+        { id: "10s8", num: 8, title: "Heredity", tag: "Mendel's Laws, Monohybrid/Dihybrid & Sex Determination" },
+        { id: "10s9", num: 9, title: "Light – Reflection and Refraction", tag: "Mirror/Lens Formula, Magnification & Snell's Law" },
+        { id: "10s10", num: 10, title: "The Human Eye and the Colourful World", tag: "Myopia, Hypermetropia, Prism & Scattering" },
+        { id: "10s11", num: 11, title: "Electricity", tag: "Ohm's Law, Series/Parallel & Joule's Heating" },
+        { id: "10s12", num: 12, title: "Magnetic Effects of Electric Current", tag: "Fleming's Left-Hand Rule, Solenoid & Fuse" },
+        { id: "10s13", num: 13, title: "Our Environment", tag: "10% Energy Law, Biomagnification & Ozone Layer" }
+      ]
+    },
+    math: {
+      label: "Mathematics", icon: "📐", boss: "Prof. Euclid", emoji: "📏",
+      chapters: [
+        { id: "10m1", num: 1, title: "Real Numbers", tag: "HCF × LCM = a × b, Prime Factorisation & Irrationality" },
+        { id: "10m2", num: 2, title: "Polynomials", tag: "Zeroes of Quadratic, α + β = -b/a, αβ = c/a" },
+        { id: "10m3", num: 3, title: "Pair of Linear Equations in Two Variables", tag: "Intersecting, Parallel & Coincident Lines" },
+        { id: "10m4", num: 4, title: "Quadratic Equations", tag: "Discriminant D = b² - 4ac & Nature of Roots" },
+        { id: "10m5", num: 5, title: "Arithmetic Progressions", tag: "nth Term aₙ = a + (n-1)d & Sum Sₙ" },
+        { id: "10m6", num: 6, title: "Triangles", tag: "Thales (BPT) Theorem & Triangle Similarity" },
+        { id: "10m7", num: 7, title: "Coordinate Geometry", tag: "Distance Formula, Section Formula & Midpoint" },
+        { id: "10m8", num: 8, title: "Introduction to Trigonometry", tag: "sin, cos, tan Ratios, Standard Angles & Identities" },
+        { id: "10m9", num: 9, title: "Some Applications of Trigonometry", tag: "Heights & Distances, Elevation/Depression" },
+        { id: "10m10", num: 10, title: "Circles", tag: "Tangent ⊥ Radius & Equal External Tangents" },
+        { id: "10m11", num: 11, title: "Areas Related to Circles", tag: "Area of Sector (θ/360)πr² & Arc Length" },
+        { id: "10m12", num: 12, title: "Surface Areas and Volumes", tag: "Cube, Cylinder, Cone, Sphere & Hemisphere" },
+        { id: "10m13", num: 13, title: "Statistics", tag: "Mean, Median, Mode & 3Median = Mode + 2Mean" },
+        { id: "10m14", num: 14, title: "Probability", tag: "Coins, Dice, Playing Cards & Complementary Events" }
+      ]
+    },
+    sst: {
+      label: "Social Science", icon: "🌍", boss: "Grand Chronos", emoji: "🏛️",
+      chapters: [
+        { id: "10h1", num: 1, title: "The Rise of Nationalism in Europe", tag: "History • French Revolution, Vienna 1815 & Unification" },
+        { id: "10h2", num: 2, title: "Nationalism in India", tag: "History • Non-Cooperation, Salt March & Poona Pact" },
+        { id: "10h3", num: 3, title: "The Making of a Global World", tag: "History • Silk Routes, Rinderpest & Bretton Woods" },
+        { id: "10h4", num: 4, title: "Print Culture and the Modern World", tag: "History • Gutenberg Press, Gulamgiri & Vernacular Act" },
+        { id: "10g1", num: 5, title: "Resources and Development", tag: "Geography • Alluvial/Black Soil & Rio Summit" },
+        { id: "10g2", num: 6, title: "Forest and Wildlife Resources", tag: "Geography • Project Tiger 1973 & Chipko Movement" },
+        { id: "10g3", num: 7, title: "Water Resources", tag: "Geography • Multipurpose Dams & Rainwater Harvesting" },
+        { id: "10g4", num: 8, title: "Agriculture", tag: "Geography • Kharif, Rabi, Zaid Crops, Millets & Cotton" },
+        { id: "10g5", num: 9, title: "Minerals and Energy Resources", tag: "Geography • Iron Ore, Coal, Solar & Wind Energy" },
+        { id: "10g6", num: 10, title: "Manufacturing Industries", tag: "Geography • Cotton Textiles, Iron & Steel, IT Hubs" },
+        { id: "10g7", num: 11, title: "Lifelines of National Economy", tag: "Geography • Golden Quadrilateral, Ports & Airports" },
+        { id: "10p1", num: 12, title: "Power-sharing", tag: "Civics • Belgium vs Sri Lanka & Horizontal Power" },
+        { id: "10p2", num: 13, title: "Federalism", tag: "Civics • Union/State/Concurrent Lists & Panchayats" },
+        { id: "10p3", num: 14, title: "Gender, Religion and Caste", tag: "Civics • Secularism & Women's Reservation" },
+        { id: "10p4", num: 15, title: "Political Parties", tag: "Civics • National vs State Parties & ECI" },
+        { id: "10p5", num: 16, title: "Outcomes of Democracy", tag: "Civics • Accountability, Legitimacy & Dignity" },
+        { id: "10e1", num: 17, title: "Development", tag: "Economics • Per Capita Income, HDI (UNDP) & Sustainability" },
+        { id: "10e2", num: 18, title: "Sectors of the Indian Economy", tag: "Economics • Primary/Secondary/Tertiary & MGNREGA" },
+        { id: "10e3", num: 19, title: "Money and Credit & Globalisation", tag: "Economics • RBI, Collateral, SHGs, MNCs & WTO" }
+      ]
+    },
+    english: {
+      label: "English", icon: "✒️", boss: "Lord Wordsmith", emoji: "📜",
+      chapters: [
+        { id: "10en1", num: 1, title: "First Flight: A Letter to God & Nelson Mandela", tag: "Prose • Lencho, Postmaster & Apartheid Freedom" },
+        { id: "10en2", num: 2, title: "First Flight: Two Stories about Flying & Anne Frank", tag: "Prose • Young Seagull, Black Aeroplane & Kitty" },
+        { id: "10en3", num: 3, title: "First Flight: Glimpses of India & Mijbil the Otter", tag: "Prose • Goa Baker (Pader), Coorg & Assam Tea" },
+        { id: "10en4", num: 4, title: "First Flight: Madam Rides the Bus, Sermon & The Proposal", tag: "Prose • Valli, Kisa Gotami, Lomov & Natalya" },
+        { id: "10en5", num: 5, title: "First Flight Poetry (All Poems)", tag: "Poetry • Dust of Snow, Fire & Ice, Tiger, Ball Poem, Amanda, Trees" },
+        { id: "10en6", num: 6, title: "Footprints: Triumph of Surgery, Thief's Story & Midnight Visitor", tag: "Supp. Reader • Tricki, Hari Singh, Anil & Ausable" },
+        { id: "10en7", num: 7, title: "Footprints: Question of Trust, Footprints & Making of a Scientist", tag: "Supp. Reader • Horace Danby, Griffin & Richard Ebright" },
+        { id: "10en8", num: 8, title: "Footprints: The Necklace, Bholi & Book That Saved the Earth", tag: "Supp. Reader • Matilda Loisel, Sulekha & Martians" },
+        { id: "10en9", num: 9, title: "Grammar: Tenses, Modals & Subject-Verb Concord", tag: "Board Grammar • Gap-Filling & Error Correction" },
+        { id: "10en10", num: 10, title: "Grammar: Reported Speech, Determiners & Clauses", tag: "Board Grammar • Direct-Indirect Speech & Quantifiers" }
+      ]
+    }
+  },
+  "11": {
+    physics: {
+      label: "Physics", icon: "🔭", boss: "Prof. Newton", emoji: "🪐",
+      chapters: [
+        { id: "11p1", num: 1, title: "Units and Measurements", tag: "Dimensional Analysis, Significant Figures & SI Units" },
+        { id: "11p2", num: 2, title: "Motion in a Straight Line", tag: "Instantaneous Velocity, v-t Graphs & Kinematics" },
+        { id: "11p3", num: 3, title: "Motion in a Plane", tag: "Vectors, Projectile Range R = u²sin2θ/g & Centripetal Force" },
+        { id: "11p4", num: 4, title: "Laws of Motion", tag: "Impulse, Momentum Conservation, Friction & Banking" },
+        { id: "11p5", num: 5, title: "Work, Energy and Power", tag: "Work-Energy Theorem & Elastic/Inelastic Collisions" },
+        { id: "11p6", num: 6, title: "System of Particles and Rotational Motion", tag: "Centre of Mass, Torque, Moment of Inertia & Angular Momentum" },
+        { id: "11p7", num: 7, title: "Gravitation", tag: "Kepler's Laws, Escape Velocity √(2gR) & Orbital Speed" },
+        { id: "11p8", num: 8, title: "Mechanical Properties of Solids", tag: "Hooke's Law, Young's Modulus & Stress-Strain Curve" },
+        { id: "11p9", num: 9, title: "Mechanical Properties of Fluids", tag: "Pascal's Law, Bernoulli's Principle & Viscosity" },
+        { id: "11p10", num: 10, title: "Thermal Properties of Matter", tag: "Thermal Expansion, Specific Heat & Wien's Displacement Law" },
+        { id: "11p11", num: 11, title: "Thermodynamics", tag: "First Law ΔQ = ΔU + ΔW, Isothermal/Adiabatic & Carnot" },
+        { id: "11p12", num: 12, title: "Kinetic Theory", tag: "Ideal Gas PV = nRT, Degrees of Freedom & RMS Speed" },
+        { id: "11p13", num: 13, title: "Oscillations", tag: "SHM, Simple Pendulum T = 2π√(L/g) & Spring Mass" },
+        { id: "11p14", num: 14, title: "Waves", tag: "Transverse/Longitudinal Waves, Organ Pipes & Beats" }
+      ]
+    },
+    chemistry: {
+      label: "Chemistry", icon: "⚗️", boss: "Dr. Catalyst", emoji: "🧪",
+      chapters: [
+        { id: "11c1", num: 1, title: "Some Basic Concepts of Chemistry", tag: "Mole Concept, Molarity, Molality & Limiting Reagent" },
+        { id: "11c2", num: 2, title: "Structure of Atom", tag: "Bohr's Model, de Broglie, Heisenberg & Quantum Numbers" },
+        { id: "11c3", num: 3, title: "Classification of Elements & Periodicity", tag: "Atomic Radii, Ionisation Enthalpy & Electronegativity" },
+        { id: "11c4", num: 4, title: "Chemical Bonding & Molecular Structure", tag: "VSEPR Shapes, Hybridisation (sp, sp², sp³) & Bond Order" },
+        { id: "11c5", num: 5, title: "Thermodynamics", tag: "Enthalpy ΔH, Hess's Law, Entropy ΔS & Gibbs Energy ΔG" },
+        { id: "11c6", num: 6, title: "Equilibrium", tag: "Kp vs Kc, Le Chatelier's Principle, pH & Buffer Solutions" },
+        { id: "11c7", num: 7, title: "Redox Reactions", tag: "Oxidation Number, Disproportionation & Balancing" },
+        { id: "11c8", num: 8, title: "Organic Chemistry: Basic Principles", tag: "IUPAC Naming, Isomerism, Inductive & Resonance Effects" },
+        { id: "11c9", num: 9, title: "Hydrocarbons", tag: "Alkanes, Markovnikov's Rule, Ozonolysis & Benzene" }
+      ]
+    },
+    biology: {
+      label: "Biology", icon: "🧬", boss: "Dr. Helix", emoji: "🌿",
+      chapters: [
+        { id: "11b1", num: 1, title: "The Living World", tag: "Binomial Nomenclature & Taxonomic Hierarchy" },
+        { id: "11b2", num: 2, title: "Biological Classification", tag: "Five Kingdoms, Monera, Protista, Fungi & Viroids" },
+        { id: "11b3", num: 3, title: "Plant Kingdom", tag: "Algae, Bryophytes, Pteridophytes, Gymnosperms & Angiosperms" },
+        { id: "11b4", num: 4, title: "Animal Kingdom", tag: "Porifera to Chordata, Coelom & Symmetry" },
+        { id: "11b5", num: 5, title: "Morphology of Flowering Plants", tag: "Root/Stem/Leaf Modifications & Placentation" },
+        { id: "11b6", num: 6, title: "Anatomy of Flowering Plants", tag: "Vascular Bundles, Dicot vs Monocot & Stomata" },
+        { id: "11b7", num: 7, title: "Structural Organisation in Animals", tag: "Frog Morphology & Organ Systems (NCERT Rationalized)" },
+        { id: "11b8", num: 8, title: "Cell: The Unit of Life", tag: "Fluid Mosaic Model, Mitochondria, ER, Golgi & Ribosomes" },
+        { id: "11b9", num: 9, title: "Biomolecules", tag: "Proteins, Nucleic Acids, Enzyme Kinetics & Cofactors" },
+        { id: "11b10", num: 10, title: "Cell Cycle and Cell Division", tag: "Interphase (G1, S, G2), Mitosis & Meiosis Crossing Over" },
+        { id: "11b11", num: 11, title: "Photosynthesis in Higher Plants", tag: "Z-Scheme, Chemiosmosis, C3 (Calvin) & C4 Pathways" },
+        { id: "11b12", num: 12, title: "Respiration in Plants", tag: "Glycolysis, Krebs Cycle, ETS & Respiratory Quotient" },
+        { id: "11b13", num: 13, title: "Plant Growth and Development", tag: "Auxin, Gibberellins, Cytokinins, Ethylene & ABA" },
+        { id: "11b14", num: 14, title: "Breathing and Exchange of Gases", tag: "Pulmonary Volumes, O₂ Dissociation Curve & CO₂ Transport" },
+        { id: "11b15", num: 15, title: "Body Fluids and Circulation", tag: "ABO Blood Groups, Cardiac Cycle (0.8s) & ECG" },
+        { id: "11b16", num: 16, title: "Excretory Products and their Elimination", tag: "Nephron, Counter-Current Mechanism & RAAS" },
+        { id: "11b17", num: 17, title: "Locomotion and Movement", tag: "Sarcomere, Sliding Filament Theory & Human Skeleton" },
+        { id: "11b18", num: 18, title: "Neural Control and Coordination", tag: "Action Potential, Synapse & Human Brain" },
+        { id: "11b19", num: 19, title: "Chemical Coordination and Integration", tag: "Pituitary, Thyroid, Adrenal, Pancreas & Hormones" }
+      ]
+    },
+    math: {
+      label: "Mathematics", icon: "📐", boss: "Prof. Euclid", emoji: "📏",
+      chapters: [
+        { id: "11m1", num: 1, title: "Sets", tag: "Subsets, Power Set 2ⁿ, Union/Intersection & De Morgan" },
+        { id: "11m2", num: 2, title: "Relations and Functions", tag: "Cartesian Product, Domain, Range & Real Functions" },
+        { id: "11m3", num: 3, title: "Trigonometric Functions", tag: "Radians, Compound Angles sin(A±B) & General Solutions" },
+        { id: "11m4", num: 4, title: "Complex Numbers and Quadratic Equations", tag: "Powers of i, Conjugate & Modulus |z|" },
+        { id: "11m5", num: 5, title: "Linear Inequalities", tag: "Algebraic Solutions of Linear Inequalities in 1 Variable" },
+        { id: "11m6", num: 6, title: "Permutations and Combinations", tag: "Counting Principle, ⁿPᵣ & ⁿCᵣ" },
+        { id: "11m7", num: 7, title: "Binomial Theorem", tag: "Expansion of (a + b)ⁿ & Pascal's Triangle" },
+        { id: "11m8", num: 8, title: "Sequences and Series", tag: "Geometric Progression (GP), Infinite Sum & AM ≥ GM" },
+        { id: "11m9", num: 9, title: "Straight Lines", tag: "Slope, Point-Slope Form & Distance of Point from Line" },
+        { id: "11m10", num: 10, title: "Conic Sections", tag: "Circle, Parabola (y² = 4ax), Ellipse & Hyperbola" },
+        { id: "11m11", num: 11, title: "Introduction to Three Dimensional Geometry", tag: "Octants & 3D Distance Formula" },
+        { id: "11m12", num: 12, title: "Limits and Derivatives", tag: "Standard Limits (sin x/x → 1) & Power Rule Derivatives" },
+        { id: "11m13", num: 13, title: "Statistics", tag: "Mean Deviation, Variance σ² & Standard Deviation" },
+        { id: "11m14", num: 14, title: "Probability", tag: "Sample Space, Mutually Exclusive & Axiomatic Probability" }
+      ]
+    },
+    english: {
+      label: "English", icon: "✒️", boss: "Lord Wordsmith", emoji: "📜",
+      chapters: [
+        { id: "11en1", num: 1, title: "Hornbill: The Portrait of a Lady & We're Not Afraid to Die", tag: "Prose • Khushwant Singh & Gordon Cook" },
+        { id: "11en2", num: 2, title: "Hornbill: Discovering Tut, The Adventure & Silk Road", tag: "Prose • King Tut CT Scan, Jayant Narlikar & Nick Middleton" },
+        { id: "11en3", num: 3, title: "Hornbill Poetry: A Photograph, Laburnum Top & Voice of Rain", tag: "Poetry • Shirley Toulson, Ted Hughes & Walt Whitman" },
+        { id: "11en4", num: 4, title: "Hornbill Poetry: Childhood & Father to Son", tag: "Poetry • Markus Natten & Elizabeth Jennings" },
+        { id: "11en5", num: 5, title: "Snapshots: Summer of Beautiful White Horse & The Address", tag: "Supp. Reader • William Saroyan & Marga Minco" },
+        { id: "11en6", num: 6, title: "Snapshots: Mother's Day, Birth & Tale of Melon City", tag: "Supp. Reader • J.B. Priestley, A.J. Cronin & Vikram Seth" },
+        { id: "11en7", num: 7, title: "Grammar: Tenses, Clauses & Sentence Reordering", tag: "Class 11 Grammar • Gap-Filling & Transformation" },
+        { id: "11en8", num: 8, title: "Writing Skills: Note-Making, Poster, Speech & Debate", tag: "Class 11 Writing • Format & Expression Rules" }
+      ]
+    }
+  },
+  "12": {
+    physics: {
+      label: "Physics", icon: "⚡", boss: "Prof. Newton", emoji: "🧲",
+      chapters: [
+        { id: "12p1", num: 1, title: "Electric Charges and Fields", tag: "Coulomb's Law, Electric Dipole, Flux & Gauss's Theorem" },
+        { id: "12p2", num: 2, title: "Electrostatic Potential and Capacitance", tag: "Equipotential Surfaces, Parallel Plate Capacitor & Dielectrics" },
+        { id: "12p3", num: 3, title: "Current Electricity", tag: "Drift Velocity, Kirchhoff's Rules, Wheatstone Bridge & EMF" },
+        { id: "12p4", num: 4, title: "Moving Charges and Magnetism", tag: "Biot-Savart Law, Ampere's Law, Lorentz Force & Galvanometer" },
+        { id: "12p5", num: 5, title: "Magnetism and Matter", tag: "Bar Magnet Dipole, Dia-, Para- and Ferromagnetism" },
+        { id: "12p6", num: 6, title: "Electromagnetic Induction", tag: "Faraday's Laws, Lenz's Law, Motional EMF & Inductance" },
+        { id: "12p7", num: 7, title: "Alternating Current", tag: "RMS Value, Series LCR Resonance, Power Factor & Transformer" },
+        { id: "12p8", num: 8, title: "Electromagnetic Waves", tag: "Displacement Current & EM Spectrum (Radio to Gamma)" },
+        { id: "12p9", num: 9, title: "Ray Optics and Optical Instruments", tag: "TIR, Lens Maker's Formula, Prism, Microscope & Telescope" },
+        { id: "12p10", num: 10, title: "Wave Optics", tag: "Huygens Principle, YDSE Fringe Width & Diffraction" },
+        { id: "12p11", num: 11, title: "Dual Nature of Radiation and Matter", tag: "Photoelectric Effect, Stopping Potential & de Broglie" },
+        { id: "12p12", num: 12, title: "Atoms", tag: "Rutherford Scattering, Bohr's Energy Eₙ = -13.6/n² eV" },
+        { id: "12p13", num: 13, title: "Nuclei", tag: "Mass Defect, Binding Energy per Nucleon, Fission & Fusion" },
+        { id: "12p14", num: 14, title: "Semiconductor Electronics", tag: "p-n Junction Diode, Half/Full Wave Rectifier & Biasing" }
+      ]
+    },
+    chemistry: {
+      label: "Chemistry", icon: "🧪", boss: "Dr. Catalyst", emoji: "⚗️",
+      chapters: [
+        { id: "12c1", num: 1, title: "Solutions", tag: "Raoult's Law, Azeotropes, Colligative Properties & van't Hoff i" },
+        { id: "12c2", num: 2, title: "Electrochemistry", tag: "Nernst Equation, Kohlrausch Law, Batteries & Fuel Cells" },
+        { id: "12c3", num: 3, title: "Chemical Kinetics", tag: "Rate Law, First-Order Half-Life t₁/₂ = 0.693/k & Arrhenius" },
+        { id: "12c4", num: 4, title: "The d- and f-Block Elements", tag: "Transition Metals, KMnO₄, K₂Cr₂O₇ & Lanthanoid Contraction" },
+        { id: "12c5", num: 5, title: "Coordination Compounds", tag: "Werner's Theory, IUPAC Naming, Isomerism, VBT & CFT" },
+        { id: "12c6", num: 6, title: "Haloalkanes and Haloarenes", tag: "SN1 vs SN2 Mechanisms, Chirality & Sandmeyer Reaction" },
+        { id: "12c7", num: 7, title: "Alcohols, Phenols and Ethers", tag: "Lucas Test, Reimer-Tiemann, Kolbe's & Williamson Synthesis" },
+        { id: "12c8", num: 8, title: "Aldehydes, Ketones and Carboxylic Acids", tag: "Tollens'/Fehling's Test, Aldol, Cannizzaro & HVZ" },
+        { id: "12c9", num: 9, title: "Amines", tag: "Basicity Order, Gabriel Phthalimide & Hoffmann Bromamide" },
+        { id: "12c10", num: 10, title: "Biomolecules", tag: "Glucose/Fructose, Peptide Linkage, DNA/RNA & Vitamins" }
+      ]
+    },
+    biology: {
+      label: "Biology", icon: "🧬", boss: "Dr. Helix", emoji: "🔬",
+      chapters: [
+        { id: "12b1", num: 1, title: "Sexual Reproduction in Flowering Plants", tag: "7-Celled 8-Nucleate Embryo Sac & Double Fertilisation" },
+        { id: "12b2", num: 2, title: "Human Reproduction", tag: "Gametogenesis, Menstrual Cycle, Fertilisation & Parturition" },
+        { id: "12b3", num: 3, title: "Reproductive Health", tag: "Contraceptives, IUDs, MTP, Amniocentesis & ART" },
+        { id: "12b4", num: 4, title: "Principles of Inheritance and Variation", tag: "Codominance, Linkage, Pedigree & Mendelian Disorders" },
+        { id: "12b5", num: 5, title: "Molecular Basis of Inheritance", tag: "DNA Replication, Transcription, Lac Operon & HGP" },
+        { id: "12b6", num: 6, title: "Evolution", tag: "Miller-Urey, Homologous/Analogous & Hardy-Weinberg" },
+        { id: "12b7", num: 7, title: "Human Health and Disease", tag: "Malaria Cycle, Immunity, Antibodies, HIV-AIDS & Cancer" },
+        { id: "12b8", num: 8, title: "Microbes in Human Welfare", tag: "Antibiotics, Sewage Treatment (BOD), Biogas & Biocontrol" },
+        { id: "12b9", num: 9, title: "Biotechnology: Principles and Processes", tag: "Restriction Enzymes, Gel Electrophoresis, pBR322 & PCR" },
+        { id: "12b10", num: 10, title: "Biotechnology and its Applications", tag: "Bt Cotton, RNAi, Humulin Insulin & Gene Therapy" },
+        { id: "12b11", num: 11, title: "Organisms and Populations", tag: "Age Pyramids, Logistic Growth & Population Interactions" },
+        { id: "12b12", num: 12, title: "Ecosystem", tag: "GPP vs NPP, Decomposition, Pyramids & Energy Flow" },
+        { id: "12b13", num: 13, title: "Biodiversity and Conservation", tag: "Species-Area Relation, Evil Quartet, Hotspots & Conservation" }
+      ]
+    },
+    math: {
+      label: "Mathematics", icon: "📐", boss: "Prof. Euclid", emoji: "📏",
+      chapters: [
+        { id: "12m1", num: 1, title: "Relations and Functions", tag: "Equivalence Relations & Bijective (One-One Onto) Functions" },
+        { id: "12m2", num: 2, title: "Inverse Trigonometric Functions", tag: "Principal Value Branches of sin⁻¹x, cos⁻¹x & tan⁻¹x" },
+        { id: "12m3", num: 3, title: "Matrices", tag: "Matrix Multiplication, Transpose & Skew-Symmetric Matrices" },
+        { id: "12m4", num: 4, title: "Determinants", tag: "Area of Triangle, Adjoint, Inverse & Linear Equations" },
+        { id: "12m5", num: 5, title: "Continuity and Differentiability", tag: "Chain Rule, Implicit, Logarithmic & Second Derivatives" },
+        { id: "12m6", num: 6, title: "Application of Derivatives", tag: "Rate of Change, Increasing/Decreasing & Maxima/Minima" },
+        { id: "12m7", num: 7, title: "Integrals", tag: "Substitution, Partial Fractions, By Parts & Definite Integrals" },
+        { id: "12m8", num: 8, title: "Application of Integrals", tag: "Area Under Simple Curves (Circle, Parabola & Lines)" },
+        { id: "12m9", num: 9, title: "Differential Equations", tag: "Order/Degree, Variable Separable & Linear DE (IF)" },
+        { id: "12m10", num: 10, title: "Vector Algebra", tag: "Unit Vector, Scalar (Dot) & Vector (Cross) Product" },
+        { id: "12m11", num: 11, title: "Three Dimensional Geometry", tag: "Direction Cosines, Equation of Line & Skew Lines Distance" },
+        { id: "12m12", num: 12, title: "Linear Programming", tag: "Feasible Region, Corner Point Method & Optimal Z" },
+        { id: "12m13", num: 13, title: "Probability", tag: "Conditional Probability P(E|F), Independent Events & Bayes" }
+      ]
+    },
+    english: {
+      label: "English", icon: "✒️", boss: "Lord Wordsmith", emoji: "📜",
+      chapters: [
+        { id: "12en1", num: 1, title: "Flamingo: The Last Lesson, Lost Spring & Deep Water", tag: "Prose • Alphonse Daudet, Anees Jung & William Douglas" },
+        { id: "12en2", num: 2, title: "Flamingo: The Rattrap, Indigo & Poets and Pancakes", tag: "Prose • Selma Lagerlöf, Louis Fischer & Asokamitran" },
+        { id: "12en3", num: 3, title: "Flamingo: The Interview & Going Places", tag: "Prose • Christopher Silvester, Umberto Eco & A.R. Barton" },
+        { id: "12en4", num: 4, title: "Flamingo Poetry (All 5 Poems)", tag: "Poetry • My Mother at 66, Keeping Quiet, Thing of Beauty, Roadside Stand, Aunt Jennifer" },
+        { id: "12en5", num: 5, title: "Vistas: The Third Level, Tiger King & Journey to End of Earth", tag: "Supp. Reader • Jack Finney, Kalki & Tishani Doshi" },
+        { id: "12en6", num: 6, title: "Vistas: The Enemy, On the Face of It & Memories of Childhood", tag: "Supp. Reader • Pearl S. Buck, Susan Hill, Zitkala-Sa & Bama" },
+        { id: "12en7", num: 7, title: "Board Writing: Notice, Invitations, Job Application & Report", tag: "Class 12 Writing • CBSE Formats & Marks Distribution" },
+        { id: "12en8", num: 8, title: "Literary Devices & Extract Comprehension Mastery", tag: "Poetic Devices • Metaphor, Simile, Oxymoron, Enjambment" }
+      ]
+    }
+  }
+};
+
+/* =========================================================================
+   3. CURATED NCERT BANK + DYNAMIC PROCEDURAL QUESTION GENERATOR
+   ========================================================================= */
+const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+function makeNumOpts(val, unit = "", step = 1) {
+  const s = new Set([val]);
+  let guard = 0;
+  while (s.size < 4 && guard < 40) {
+    guard++;
+    const cand = Number((val + pick([-3, -2, -1, 1, 2, 3, 4]) * step).toFixed(2));
+    if (cand !== val && cand >= 0) s.add(cand);
+  }
+  while (s.size < 4) s.add(val + s.size * step + 1);
+  return Array.from(s).map(x => `${x}${unit ? " " + unit : ""}`);
+}
+
+const STATIC_BANK = {
+  "9_science": [
+    { q: "Dry ice is the solid form of which gas?", ans: "Carbon dioxide (CO<sub>2</sub>)", opts: ["Carbon dioxide (CO<sub>2</sub>)", "Nitrogen (N<sub>2</sub>)", "Oxygen (O<sub>2</sub>)", "Ammonia"], exp: "Solid CO<sub>2</sub> sublimes directly into gas at 1 atm pressure.", tf: ["Evaporation causes cooling because liquid particles absorb latent heat.", true] },
+    { q: "Scattering of a beam of light by colloidal particles is called:", ans: "Tyndall Effect", opts: ["Tyndall Effect", "Brownian Motion", "Sublimation", "Distillation"], exp: "Colloidal particles scatter light making its path visible.", tf: ["A true salt solution shows the Tyndall effect.", false] },
+    { q: "Which cell organelle is known as the 'Suicide Bag' of the cell?", ans: "Lysosome", opts: ["Lysosome", "Mitochondria", "Ribosome", "Golgi body"], exp: "Lysosomes contain digestive enzymes that digest damaged cells.", tf: ["Mitochondria and Plastids have their own DNA and ribosomes.", true] },
+    { q: "Value of acceleration due to gravity 'g' on Moon compared to Earth is:", ans: "1/6th of Earth", opts: ["1/6th of Earth", "1/4th of Earth", "Same as Earth", "6 times Earth"], exp: "Weight on Moon = (1/6) × Weight on Earth.", tf: ["Universal gravitational constant G has the same value everywhere.", true] },
+    { q: "Audible range of sound frequency for human beings is:", ans: "20 Hz to 20,000 Hz", opts: ["20 Hz to 20,000 Hz", "0 to 20 Hz", "Above 20,000 Hz", "200 to 2,000 Hz"], exp: "Below 20 Hz is infrasound; above 20 kHz is ultrasound.", tf: ["Sound waves cannot travel through vacuum.", true] }
+  ],
+  "9_sst": [
+    { q: "On which date did the storming of the Bastille prison happen?", ans: "14 July 1789", opts: ["14 July 1789", "4 August 1789", "21 January 1793", "5 May 1789"], exp: "14 July 1789 marked the start of the French Revolution.", tf: ["The Russian Parliament was called the Duma.", true] },
+    { q: "Standard Meridian of India (82°30' E) passes through:", ans: "Mirzapur (Uttar Pradesh)", opts: ["Mirzapur (Uttar Pradesh)", "Bhopal (MP)", "Ahmedabad (Gujarat)", "Nagpur (Maharashtra)"], exp: "82°30' E sets Indian Standard Time (GMT + 5:30).", tf: ["Godavari is known as the Dakshin Ganga.", true] },
+    { q: "Who was Chairman of the Drafting Committee of India's Constitution?", ans: "Dr. B.R. Ambedkar", opts: ["Dr. B.R. Ambedkar", "Dr. Rajendra Prasad", "Jawaharlal Nehru", "Sardar Patel"], exp: "Dr. B.R. Ambedkar chaired the Drafting Committee.", tf: ["The Indian Constitution came into effect on 26 January 1950.", true] }
+  ],
+  "9_english": [
+    { q: "In 'The Fun They Had', in which year did Margie write her diary?", ans: "2157", opts: ["2157", "2057", "1957", "2250"], exp: "Margie wrote on 17 May 2157 about finding a real printed book.", tf: ["Robert Frost wrote 'The Road Not Taken'.", true] },
+    { q: "Who painted the masterwork ivy leaf to save Johnsy in 'The Last Leaf'?", ans: "Behrman", opts: ["Behrman", "Sue", "Iswaran", "Toto"], exp: "Old painter Behrman painted the leaf in a storm and caught pneumonia.", tf: ["In 'The Adventures of Toto', Toto was a mischievous red monkey.", true] }
+  ],
+  "10_science": [
+    { q: "CaCO<sub>3</sub> --(Heat)--> ___ + CO<sub>2</sub>", ans: "CaO", opts: ["CaO", "Ca(OH)<sub>2</sub>", "CaCl<sub>2</sub>", "CaSO<sub>4</sub>"], exp: "Thermal decomposition of limestone gives quick lime (CaO) and CO<sub>2</sub>.", tf: ["Thermal decomposition of CaCO<sub>3</sub> produces quick lime (CaO).", true] },
+    { q: "2AgCl --(Sunlight)--> ___ + Cl<sub>2</sub>", ans: "2Ag", opts: ["2Ag", "Ag<sub>2</sub>O", "AgNO<sub>3</sub>", "Ag<sub>2</sub>S"], exp: "White silver chloride turns grey in sunlight due to photolytic decomposition.", tf: ["Silver chloride turns grey in sunlight due to a combination reaction.", false] },
+    { q: "Chemical formula of Plaster of Paris (POP) is:", ans: "CaSO<sub>4</sub>·½H<sub>2</sub>O", opts: ["CaSO<sub>4</sub>·½H<sub>2</sub>O", "CaSO<sub>4</sub>·2H<sub>2</sub>O", "CaCO<sub>3</sub>", "CaOCl<sub>2</sub>"], exp: "Heating gypsum (CaSO<sub>4</sub>·2H<sub>2</sub>O) at 373 K gives POP.", tf: ["Tooth decay starts when mouth pH falls below 5.5.", true] },
+    { q: "Phenotypic ratio of Mendel's Monohybrid F<sub>2</sub> cross is:", ans: "3 : 1", opts: ["3 : 1", "9 : 3 : 3 : 1", "1 : 2 : 1", "2 : 1"], exp: "3 tall : 1 dwarf in F<sub>2</sub> monohybrid cross.", tf: ["Mendel's Dihybrid F<sub>2</sub> phenotypic ratio is 9 : 3 : 3 : 1.", true] },
+    { q: "Myopia (near-sightedness) is corrected using a:", ans: "Concave lens", opts: ["Concave lens", "Convex lens", "Bifocal lens", "Plane mirror"], exp: "A concave lens diverges light rays onto the retina.", tf: ["Convex mirrors are used as rear-view mirrors in vehicles.", true] }
+  ],
+  "10_sst": [
+    { q: "Who hosted the Congress of Vienna in 1815?", ans: "Duke Metternich", opts: ["Duke Metternich", "Giuseppe Mazzini", "Otto von Bismarck", "Napoleon"], exp: "Austrian Chancellor Duke Metternich hosted the 1815 Congress.", tf: ["The Poona Pact (1932) was signed between Gandhiji and Dr. B.R. Ambedkar.", true] },
+    { q: "Black soil (Regur soil) is ideal for growing:", ans: "Cotton", opts: ["Cotton", "Tea", "Jute", "Rubber"], exp: "Black soil of the Deccan trap holds moisture well for cotton.", tf: ["MGNREGA 2005 guarantees 100 days of wage employment per year.", true] },
+    { q: "Which body issues currency notes on behalf of the Central Government?", ans: "Reserve Bank of India (RBI)", opts: ["Reserve Bank of India (RBI)", "SBI", "Finance Ministry", "NITI Aayog"], exp: "RBI supervises formal banks and issues Indian currency.", tf: ["Education and Forests are included in the Concurrent List.", true] }
+  ],
+  "10_english": [
+    { q: "How many pesos did Lencho receive from the postmaster?", ans: "70 pesos", opts: ["70 pesos", "100 pesos", "30 pesos", "50 pesos"], exp: "The postmaster collected 70 pesos, though Lencho asked for 100.", tf: ["Anne Frank named her diary 'Kitty'.", true] },
+    { q: "Why did Bholi refuse to marry Bishamber Nath?", ans: "He demanded ₹5,000 dowry seeing her pockmarks", opts: ["He demanded ₹5,000 dowry seeing her pockmarks", "He was too old", "Parents refused", "She wanted to travel"], exp: "Bholi rejected the greedy Bishamber and chose to teach at her village school.", tf: ["Hari Singh returned to Anil because he valued education and trust.", true] }
+  ],
+  "11_physics": [
+    { q: "For a given speed u, maximum horizontal projectile range is at angle:", ans: "45°", opts: ["45°", "30°", "60°", "90°"], exp: "R = u²sin(2θ)/g is maximum when 2θ = 90° ⇒ θ = 45°.", tf: ["At the highest point of a projectile, vertical velocity is zero.", true] },
+    { q: "Escape velocity from the surface of Earth is approximately:", ans: "11.2 km/s", opts: ["11.2 km/s", "7.9 km/s", "9.8 km/s", "3.0 km/s"], exp: "v<sub>e</sub> = √(2gR) ≈ 11.2 km/s, independent of projectile mass.", tf: ["Hydraulic lifts operate on Pascal's Law.", true] },
+    { q: "In an adiabatic process, which quantity remains constant?", ans: "Heat content (ΔQ = 0)", opts: ["Heat content (ΔQ = 0)", "Temperature", "Pressure", "Volume"], exp: "No heat enters or leaves the system during an adiabatic process.", tf: ["Angular momentum is conserved when net external torque is zero.", true] }
+  ],
+  "11_chemistry": [
+    { q: "Which element has the highest negative electron gain enthalpy?", ans: "Chlorine (Cl)", opts: ["Chlorine (Cl)", "Fluorine (F)", "Oxygen (O)", "Neon (Ne)"], exp: "Chlorine has higher negative electron gain enthalpy than Fluorine.", tf: ["Bond order of N<sub>2</sub> molecule in MOT is 3.", true] },
+    { q: "Geometry of SF<sub>6</sub> molecule according to VSEPR theory is:", ans: "Octahedral (sp<sup>3</sup>d<sup>2</sup>)", opts: ["Octahedral (sp<sup>3</sup>d<sup>2</sup>)", "Tetrahedral", "Trigonal planar", "Square planar"], exp: "6 bond pairs and 0 lone pairs give octahedral geometry.", tf: ["Benzene obeys Huckel's (4n + 2)π aromaticity rule.", true] }
+  ],
+  "11_biology": [
+    { q: "Infectious agents smaller than viruses with free RNA and no protein coat:", ans: "Viroids", opts: ["Viroids", "Prions", "Mycoplasma", "Bacteriophages"], exp: "Discovered by T.O. Diener; causes potato spindle tuber disease.", tf: ["Mycoplasma are the smallest living cells and lack a cell wall.", true] },
+    { q: "Crossing over between non-sister chromatids occurs during:", ans: "Pachytene", opts: ["Pachytene", "Zygotene", "Leptotene", "Diplotene"], exp: "Recombinase enzyme mediates crossing over in Pachytene of Prophase I.", tf: ["Sino-atrial node (SAN) is the natural pacemaker of the human heart.", true] }
+  ],
+  "11_english": [
+    { q: "Who wrote 'The Portrait of a Lady'?", ans: "Khushwant Singh", opts: ["Khushwant Singh", "Gordon Cook", "A.R. Williams", "Nick Middleton"], exp: "Khushwant Singh wrote this memoir about his grandmother.", tf: ["King Tut's mummy was scanned with a portable CT scanner in 2005.", true] }
+  ],
+  "12_physics": [
+    { q: "A wire of resistance R is stretched to double its length. New resistance is:", ans: "4R", opts: ["4R", "2R", "R/2", "R/4"], exp: "R' = n²R = 2²R = 4R.", tf: ["Kirchhoff's Junction Rule is based on conservation of charge.", true] },
+    { q: "Optical fibres work on the principle of:", ans: "Total Internal Reflection (TIR)", opts: ["Total Internal Reflection (TIR)", "Diffraction", "Polarisation", "Interference"], exp: "Core has higher refractive index than cladding, causing TIR.", tf: ["In a p-type semiconductor, holes are the majority charge carriers.", true] }
+  ],
+  "12_chemistry": [
+    { q: "Which colligative property is best for finding molar mass of proteins?", ans: "Osmotic Pressure (π = CRT)", opts: ["Osmotic Pressure (π = CRT)", "Boiling point elevation", "Freezing point depression", "Vapour pressure lowering"], exp: "Osmotic pressure is measured at room temperature with large measurable values.", tf: ["Half-life of a first-order reaction is independent of initial concentration.", true] },
+    { q: "Which test distinguishes between Aldehydes and Ketones?", ans: "Tollens' Reagent Test", opts: ["Tollens' Reagent Test", "Lucas Test", "Hinsberg Test", "Carbylamine Test"], exp: "Aldehydes give a silver mirror with Tollens' reagent; ketones do not.", tf: ["S<sub>N</sub>2 reactions proceed with complete inversion of configuration.", true] }
+  ],
+  "12_biology": [
+    { q: "A mature angiosperm embryo sac is:", ans: "7-celled and 8-nucleate", opts: ["7-celled and 8-nucleate", "8-celled and 7-nucleate", "7-celled and 7-nucleate", "8-celled and 8-nucleate"], exp: "3 antipodals + 2 synergids + 1 egg + 1 central cell (2 polar nuclei).", tf: ["AUG is the initiation codon and codes for Methionine.", true] },
+    { q: "In gel electrophoresis, DNA fragments migrate towards:", ans: "Anode (positive electrode)", opts: ["Anode (positive electrode)", "Cathode", "Center", "Both poles"], exp: "Negatively charged DNA moves toward the positive anode.", tf: ["Taq polymerase in PCR is isolated from Thermus aquaticus.", true] }
+  ],
+  "12_english": [
+    { q: "Who is the author of 'The Last Lesson'?", ans: "Alphonse Daudet", opts: ["Alphonse Daudet", "Anees Jung", "William Douglas", "Selma Lagerlöf"], exp: "Alphonse Daudet wrote 'The Last Lesson' set in Alsace-Lorraine.", tf: ["John Keats wrote 'A Thing of Beauty'.", true] }
+  ]
+};
+
+function generateProcedural(cls, subj) {
+  const list = [];
+  if (subj === "science") {
+    const i = rand(2, 6), r = rand(3, 11);
+    list.push({ tag: "Ohm's Law", q: `Current <strong>${i} A</strong> flows through <strong>${r} Ω</strong>. Find Voltage V:`, ans: `${i * r} V`, opts: makeNumOpts(i * r, "V", 2), exp: `V = I × R = ${i} × ${r} = ${i * r} V.`, tf: [`When ${i} A flows through ${r} Ω, voltage is ${i * r} V.`, true] });
+
+    const ph = rand(1, 14);
+    const nat = ph < 7 ? "Acidic" : (ph === 7 ? "Neutral" : "Basic");
+    list.push({ tag: "pH Scale", q: `An aqueous solution has <strong>pH = ${ph}</strong>. Its nature is:`, ans: nat, opts: ["Acidic", "Basic", "Neutral", "Amphoteric"], exp: `pH < 7 is Acidic, 7 is Neutral, > 7 is Basic.`, tf: [`pH = ${ph} is ${ph < 7 ? "basic" : "acidic"}.`, false] });
+
+    const m = rand(2, 8), a = rand(2, 6);
+    list.push({ tag: "Force (F = ma)", q: `Force needed to accelerate <strong>${m} kg</strong> at <strong>${a} m/s²</strong>:`, ans: `${m * a} N`, opts: makeNumOpts(m * a, "N", 2), exp: `F = m × a = ${m * a} N.`, tf: [`Force for ${m} kg at ${a} m/s² is ${m * a} N.`, true] });
+  }
+  if (subj === "physics") {
+    if (cls === "11") {
+      const u = pick([10, 20, 30, 40]);
+      const h = (u * u) / 20;
+      list.push({ tag: "Kinematics", q: `Ball thrown up at <strong>${u} m/s</strong> (g = 10 m/s²). Max height is:`, ans: `${h} m`, opts: makeNumOpts(h, "m", 5), exp: `H = u²/2g = ${h} m.`, tf: [`Time to reach max height at ${u} m/s is ${u / 10} s.`, true] });
+    } else {
+      const c1 = pick([2, 4, 6]), c2 = pick([3, 6, 12]);
+      list.push({ tag: "Capacitors", q: `Capacitors <strong>${c1} μF</strong> and <strong>${c2} μF</strong> in <strong>parallel</strong> give:`, ans: `${c1 + c2} μF`, opts: makeNumOpts(c1 + c2, "μF", 1), exp: `C<sub>eq</sub> = C<sub>1</sub> + C<sub>2</sub> = ${c1 + c2} μF.`, tf: [`Parallel capacitors share identical voltage.`, true] });
+    }
+  }
+  if (subj === "chemistry") {
+    if (cls === "11") {
+      const mol = rand(2, 6), vol = pick([1, 2]);
+      const M = Number((mol / vol).toFixed(1));
+      list.push({ tag: "Molarity", q: `<strong>${mol} moles</strong> solute in <strong>${vol} L</strong> solution gives Molarity:`, ans: `${M} M`, opts: makeNumOpts(M, "M", 0.5), exp: `M = moles / L = ${M} M.`, tf: [`Molality is independent of temperature.`, true] });
+    } else {
+      const k = pick([0.0693, 0.693]);
+      const tHalf = Number((0.693 / k).toFixed(1));
+      list.push({ tag: "Chemical Kinetics", q: `First-order rate constant <strong>k = ${k} s⁻¹</strong>. Half-life t<sub>1/2</sub> is:`, ans: `${tHalf} s`, opts: makeNumOpts(tHalf, "s", 1), exp: `t<sub>1/2</sub> = 0.693 / ${k} = ${tHalf} s.`, tf: [`First-order half-life is independent of initial concentration.`, true] });
+    }
+  }
+  if (subj === "biology") {
+    const ade = pick([20, 24, 28, 32]);
+    const cyt = 50 - ade;
+    list.push({ tag: "DNA Base Pairing", q: `In dsDNA, if <strong>Adenine = ${ade}%</strong>, percentage of <strong>Cytosine</strong> is:`, ans: `${cyt}%`, opts: [`${cyt}%`, `${ade}%`, `${100 - ade}%`, `${ade / 2}%`], exp: `A = T = ${ade}%, so G = C = ${cyt}%.`, tf: [`In dsDNA, A pairs with T and G pairs with C.`, true] });
+  }
+  if (subj === "math") {
+    const a = rand(2, 9), d = rand(2, 6), n = rand(5, 10);
+    const an = a + (n - 1) * d;
+    list.push({ tag: "Sequences / AP", q: `Find <strong>${n}th term</strong> of AP: <strong>${a}, ${a + d}, ${a + 2 * d}, ...</strong>`, ans: `${an}`, opts: makeNumOpts(an, "", d), exp: `a<sub>${n}</sub> = ${a} + (${n}-1)${d} = ${an}.`, tf: [`Common difference of ${a}, ${a + d}, ${a + 2 * d} is ${d}.`, true] });
+
+    const r1 = rand(1, 5), r2 = rand(2, 6);
+    list.push({ tag: "Polynomials", q: `Sum of zeroes of <strong>x² - ${r1 + r2}x + ${r1 * r2}</strong> is:`, ans: `${r1 + r2}`, opts: makeNumOpts(r1 + r2, "", 1), exp: `α + β = -b/a = ${r1 + r2}.`, tf: [`Product of zeroes of x² - ${r1 + r2}x + ${r1 * r2} is ${r1 * r2}.`, true] });
+
+    const p = rand(2, 6);
+    list.push({ tag: "Algebra / Calculus", q: `Derivative of <strong>x<sup>${p}</sup></strong> with respect to x is:`, ans: `${p}x<sup>${p - 1}</sup>`, opts: [`${p}x<sup>${p - 1}</sup>`, `${p}x<sup>${p}</sup>`, `x<sup>${p - 1}</sup>`, `${p + 1}x<sup>${p}</sup>`], exp: `d/dx(xⁿ) = n·xⁿ⁻¹ = ${p}x<sup>${p - 1}</sup>.`, tf: [`Derivative of a constant is always zero.`, true] });
+  }
+  return list;
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildDeck(cls, subj, count = 10) {
+  let pool = [];
+  for (let i = 0; i < 4; i++) pool.push(...generateProcedural(cls, subj));
+  const key = `${cls}_${subj}`;
+  if (STATIC_BANK[key]) pool.push(...STATIC_BANK[key]);
+
+  const map = new Map();
+  pool.forEach(it => { if (it && it.q && !map.has(it.q)) map.set(it.q, it); });
+  const all = Array.from(map.values());
+
+  const seenSet = new Set(profile.seen || []);
+  const unseen = all.filter(x => !seenSet.has(x.q));
+  const old = all.filter(x => seenSet.has(x.q));
+  const deck = [...shuffle(unseen), ...shuffle(old)].slice(0, count);
+
+  deck.forEach(x => seenSet.add(x.q));
+  profile.seen = Array.from(seenSet).slice(-140);
+  saveProfile();
+  return deck;
+}
+
+/* =========================================================================
+   4. SOUND EFFECTS (WEB AUDIO API)
+   ========================================================================= */
+let muted = false;
+let actx = null;
+function toggleSound() {
+  muted = !muted;
+  document.getElementById("snd-icon").textContent = muted ? "🔇" : "🔊";
+}
+function playTone(type) {
+  if (muted) return;
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    const t = actx.currentTime;
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.connect(g); g.connect(actx.destination);
+    if (type === "ok") {
+      o.type = "triangle"; o.frequency.setValueAtTime(440, t); o.frequency.exponentialRampToValueAtTime(820, t + 0.14);
+      g.gain.setValueAtTime(0.16, t); g.gain.exponentialRampToValueAtTime(0.01, t + 0.15);
+      o.start(t); o.stop(t + 0.15);
+    } else if (type === "bad") {
+      o.type = "square"; o.frequency.setValueAtTime(160, t); o.frequency.linearRampToValueAtTime(80, t + 0.22);
+      g.gain.setValueAtTime(0.15, t); g.gain.exponentialRampToValueAtTime(0.01, t + 0.22);
+      o.start(t); o.stop(t + 0.22);
+    } else if (type === "win") {
+      [523, 659, 784, 1046].forEach((f, idx) => {
+        const os = actx.createOscillator(), gn = actx.createGain();
+        os.type = "triangle"; os.connect(gn); gn.connect(actx.destination);
+        os.frequency.setValueAtTime(f, t + idx * 0.09);
+        gn.gain.setValueAtTime(0.14, t + idx * 0.09);
+        gn.gain.exponentialRampToValueAtTime(0.01, t + idx * 0.09 + 0.2);
+        os.start(t + idx * 0.09); os.stop(t + idx * 0.09 + 0.2);
+      });
+    }
+  } catch (e) {}
+}
+
+/* =========================================================================
+   5. PERSISTENT STUDENT STATE & NAVIGATION
+   ========================================================================= */
+let profile = {
+  cls: "10",
+  name: "",
+  roll: "",
+  xp: 0,
+  streak: 1,
+  solved: 0,
+  lastDay: "",
+  stars: {},
+  seen: []
+};
+
+let currentSubj = "science";
+let currentCh = null;
+let currentMode = "sniper";
+let modalCls = "10";
+let sessionMistakes = [];
+let lastShareSummary = null;
+
+/* STRICT ANTI-DUPLICATE SESSION GUARDS */
+let gameActive = false;
+let hasSubmittedCurrentSession = false;
+
+function loadProfile() {
+  try {
+    const raw = localStorage.getItem("tiwari_arcade_clean_v1");
+    if (raw) profile = { ...profile, ...JSON.parse(raw) };
+    const today = new Date().toDateString();
+    if (profile.lastDay && profile.lastDay !== today) {
+      const yest = new Date(Date.now() - 86400000).toDateString();
+      profile.streak = profile.lastDay === yest ? profile.streak + 1 : 1;
+    }
+    profile.lastDay = today;
+    saveProfile();
+  } catch (e) {}
+  updateDashHUD();
+  if (!profile.name || !profile.roll) openLoginModal(true);
+}
+
+function saveProfile() {
+  try { localStorage.setItem("tiwari_arcade_clean_v1", JSON.stringify(profile)); } catch (e) {}
+  updateDashHUD();
+}
+
+function getRankTitle(xp) {
+  if (xp >= 1500) return "🏆 Topper 95+";
+  if (xp >= 700) return "⚔️ Board Warrior";
+  if (xp >= 250) return "📘 NCERT Scholar";
+  return "🌱 Novice";
+}
+
+function updateDashHUD() {
+  const cLabel = CLASS_LABELS[profile.cls] || "Class 10";
+  document.getElementById("hdr-cls").textContent = cLabel;
+  document.getElementById("dash-name").textContent = profile.name || "Set Student Name";
+  document.getElementById("dash-meta").textContent = profile.roll ? `${cLabel} • Roll/Batch: ${profile.roll}` : `${cLabel} • Tap Edit to login`;
+  document.getElementById("dash-xp").textContent = profile.xp;
+  document.getElementById("dash-streak").textContent = profile.streak;
+  document.getElementById("dash-solved").textContent = profile.solved;
+  document.getElementById("dash-rank").textContent = getRankTitle(profile.xp);
+  const totStars = Object.values(profile.stars || {}).reduce((a, b) => a + b, 0);
+  document.getElementById("dash-stars").textContent = totStars;
+}
+
+function selectClass(clsKey) {
+  profile.cls = clsKey;
+  saveProfile();
+
+  document.querySelectorAll(".cls-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.cls === clsKey);
+  });
+
+  const subjMap = SYLLABUS[clsKey];
+  const keys = Object.keys(subjMap);
+  const row = document.getElementById("subj-pills");
+  row.innerHTML = "";
+
+  keys.forEach(k => {
+    const info = subjMap[k];
+    const b = document.createElement("button");
+    b.className = "subj-pill";
+    b.dataset.subj = k;
+    b.textContent = `${info.icon} ${info.label} (${info.chapters.length})`;
+    b.onclick = () => selectSubject(k);
+    row.appendChild(b);
+  });
+
+  selectSubject(subjMap[currentSubj] ? currentSubj : keys[0]);
+}
+
+function selectSubject(subjKey) {
+  currentSubj = subjKey;
+  document.querySelectorAll(".subj-pill").forEach(b => {
+    b.classList.toggle("active", b.dataset.subj === subjKey);
+  });
+  document.getElementById("ch-search").value = "";
+  renderChapters();
+}
+
+function renderChapters() {
+  const subjObj = SYLLABUS[profile.cls][currentSubj];
+  const q = document.getElementById("ch-search").value.toLowerCase().trim();
+  const list = subjObj.chapters.filter(c =>
+    c.title.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q)
+  );
+
+  document.getElementById("ch-count").textContent = `${list.length} Ch`;
+  const box = document.getElementById("ch-list");
+  box.innerHTML = "";
+
+  if (list.length === 0) {
+    box.innerHTML = `<div style="text-align:center;padding:24px;font-size:12px;color:var(--muted);">No chapter matched "${q}".</div>`;
+    return;
+  }
+
+  list.forEach(ch => {
+    const st = (profile.stars && profile.stars[ch.id]) || 0;
+    const starsStr = "⭐".repeat(st) + "☆".repeat(3 - st);
+    const el = document.createElement("div");
+    el.className = "ch-card";
+    el.innerHTML = `
+      <div class="ch-head" onclick="launchGame('${ch.id}', 'sniper')">
+        <div class="ch-left">
+          <div class="ch-num">${ch.num < 10 ? "0" + ch.num : ch.num}</div>
+          <div style="min-width:0;">
+            <div class="ch-title">${ch.title}</div>
+            <div class="ch-tag">${ch.tag}</div>
+          </div>
+        </div>
+        <div class="ch-stars">${starsStr}</div>
+      </div>
+      <div class="mode-btns">
+        <button class="m-btn m-sniper" onclick="launchGame('${ch.id}', 'sniper')">🎯 Sniper</button>
+        <button class="m-btn m-boss" onclick="launchGame('${ch.id}', 'boss')">🐉 Boss Battle</button>
+        <button class="m-btn m-swipe" onclick="launchGame('${ch.id}', 'swipe')">⚡ Rapid Swipe</button>
+      </div>
+    `;
+    box.appendChild(el);
+  });
+}
+
+function switchView(id) {
+  stopAllGameLoops();
+  ["view-dash", "view-sniper", "view-boss", "view-swipe", "view-result"].forEach(v => {
+    document.getElementById(v).classList.add("hidden");
+  });
+  document.getElementById(id).classList.remove("hidden");
+  document.getElementById("btn-home").classList.toggle("hidden", id === "view-dash");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goDashboard() {
+  gameActive = false;
+  switchView("view-dash");
+  renderChapters();
+}
+
+/* =========================================================================
+   6. LOGIN MODAL
+   ========================================================================= */
+function pickModalClass(c) {
+  modalCls = c;
+  document.querySelectorAll(".m-cls-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.mc === c);
+  });
+}
+
+function openLoginModal(forced = false) {
+  pickModalClass(profile.cls || "10");
+  document.getElementById("in-name").value = profile.name || "";
+  document.getElementById("in-roll").value = profile.roll || "";
+  document.getElementById("login-err").classList.add("hidden");
+  document.getElementById("btn-cancel-login").classList.toggle("hidden", forced && (!profile.name || !profile.roll));
+  document.getElementById("login-modal").classList.remove("hidden");
+}
+
+function closeLoginModal() {
+  if (!profile.name || !profile.roll) {
+    document.getElementById("login-err").classList.remove("hidden");
+    return;
+  }
+  document.getElementById("login-modal").classList.add("hidden");
+}
+
+function saveLogin() {
+  const n = document.getElementById("in-name").value.trim();
+  const r = document.getElementById("in-roll").value.trim();
+  if (!n || !r) {
+    document.getElementById("login-err").classList.remove("hidden");
+    return;
+  }
+  profile.cls = modalCls;
+  profile.name = n;
+  profile.roll = r;
+  saveProfile();
+  document.getElementById("login-modal").classList.add("hidden");
+  selectClass(profile.cls);
+}
+
+/* =========================================================================
+   7. GAME INITIALIZATION (RESETS SINGLE-SUBMISSION LOCKS)
+   ========================================================================= */
+function launchGame(chId, mode) {
+  if (!profile.name || !profile.roll) {
+    openLoginModal(true);
+    return;
+  }
+  const subjObj = SYLLABUS[profile.cls][currentSubj];
+  currentCh = subjObj.chapters.find(c => c.id === chId) || subjObj.chapters[0];
+  currentMode = mode;
+  sessionMistakes = [];
+
+  /* Reset Anti-Duplicate Session Flags */
+  gameActive = true;
+  hasSubmittedCurrentSession = false;
+
+  if (mode === "sniper") startSniperGame();
+  else if (mode === "boss") startBossGame();
+  else if (mode === "swipe") startSwipeGame();
+}
+
+function replayCurrentGame() {
+  if (currentCh) launchGame(currentCh.id, currentMode);
+  else goDashboard();
+}
+
+/* =========================================================================
+   8. GAME MODE 1: CONCEPT SNIPER (FALLING EQUATIONS / CONCEPTS)
+   ========================================================================= */
+let snp = { deck: [], idx: 0, lives: 3, score: 0, combo: 1, ok: 0, attempted: 0, y: 30, raf: null, locked: false };
+
+function startSniperGame() {
+  snp = { deck: buildDeck(profile.cls, currentSubj, 10), idx: 0, lives: 3, score: 0, combo: 1, ok: 0, attempted: 0, y: 30, raf: null, locked: false };
+  switchView("view-sniper");
+  loadSniperWave();
+}
+
+function updateSniperHUD() {
+  document.getElementById("snp-lives").textContent = "❤️".repeat(snp.lives) + "🖤".repeat(3 - snp.lives);
+  document.getElementById("snp-combo").textContent = `${snp.combo}x COMBO`;
+  document.getElementById("snp-score").textContent = snp.score;
+  document.getElementById("snp-wave").textContent = `${Math.min(snp.idx + 1, snp.deck.length)}/${snp.deck.length}`;
+}
+
+function loadSniperWave() {
+  if (!gameActive) return;
+  if (snp.lives <= 0 || snp.idx >= snp.deck.length) {
+    const acc = snp.attempted > 0 ? Math.round((snp.ok / snp.attempted) * 100) : 0;
+    endGame("Concept Sniper", snp.score, acc, snp.ok, snp.attempted);
+    return;
+  }
+
+  snp.locked = false;
+  snp.y = 30;
+  const item = snp.deck[snp.idx];
+  const card = document.getElementById("snp-target");
+  card.style.top = "30px";
+  card.style.borderColor = "var(--cyan)";
+  document.getElementById("snp-tag").textContent = item.tag || currentCh.title;
+  document.getElementById("snp-q").innerHTML = item.q;
+  document.getElementById("snp-feedback").textContent = "";
+
+  const optsBox = document.getElementById("snp-opts");
+  optsBox.innerHTML = "";
+  shuffle(item.opts).forEach(opt => {
+    const b = document.createElement("button");
+    b.className = "opt-btn";
+    b.innerHTML = opt;
+    b.onclick = () => fireSniper(opt, b);
+    optsBox.appendChild(b);
+  });
+
+  updateSniperHUD();
+  cancelAnimationFrame(snp.raf);
+  sniperTick();
+}
+
+function sniperTick() {
+  if (!gameActive || snp.locked) return;
+  snp.y += 0.55 + snp.idx * 0.03;
+  document.getElementById("snp-target").style.top = `${snp.y}px`;
+  if (snp.y >= 172) {
+    handleSniperBreach();
+    return;
+  }
+  snp.raf = requestAnimationFrame(sniperTick);
+}
+
+function fireSniper(chosen, btn) {
+  if (!gameActive || snp.locked) return;
+  snp.locked = true;
+  cancelAnimationFrame(snp.raf);
+  snp.attempted++;
+
+  const item = snp.deck[snp.idx];
+  const laser = document.getElementById("snp-laser");
+  laser.classList.remove("hidden");
+  setTimeout(() => laser.classList.add("hidden"), 130);
+
+  if (chosen === item.ans) {
+    playTone("ok");
+    const pts = 15 * snp.combo;
+    snp.score += pts;
+    snp.ok++;
+    snp.combo = Math.min(snp.combo + 1, 3);
+    btn.classList.add("opt-ok");
+    document.getElementById("snp-target").style.borderColor = "var(--emerald)";
+    document.getElementById("snp-feedback").innerHTML = `<span style="color:#6ee7b7;">+${pts} XP!</span>`;
+  } else {
+    playTone("bad");
+    snp.lives--;
+    snp.combo = 1;
+    sessionMistakes.push({ q: item.q, ans: item.ans, exp: item.exp });
+    btn.classList.add("opt-bad", "shake");
+    document.getElementById("snp-feedback").innerHTML = `<span style="color:#fda4af;">Ans: ${item.ans}</span>`;
+  }
+
+  updateSniperHUD();
+  setTimeout(() => {
+    if (!gameActive) return;
+    snp.idx++;
+    loadSniperWave();
+  }, 650);
+}
+
+function handleSniperBreach() {
+  if (!gameActive || snp.locked) return;
+  snp.locked = true;
+  cancelAnimationFrame(snp.raf);
+  playTone("bad");
+
+  const item = snp.deck[snp.idx];
+  snp.lives--;
+  snp.combo = 1;
+  sessionMistakes.push({ q: item.q, ans: item.ans, exp: item.exp });
+  document.getElementById("snp-arena").classList.add("shake");
+  document.getElementById("snp-feedback").innerHTML = `<span style="color:#fda4af;">Breach! Ans: ${item.ans}</span>`;
+  updateSniperHUD();
+
+  setTimeout(() => {
+    document.getElementById("snp-arena").classList.remove("shake");
+    if (!gameActive) return;
+    snp.idx++;
+    loadSniperWave();
+  }, 750);
+}
+
+/* =========================================================================
+   9. GAME MODE 2: BOARD BOSS BATTLE
+   ========================================================================= */
+let boss = { deck: [], idx: 0, pHp: 100, eHp: 100, xp: 0, ok: 0, attempted: 0, locked: false };
+
+function startBossGame() {
+  const subjObj = SYLLABUS[profile.cls][currentSubj];
+  boss = { deck: buildDeck(profile.cls, currentSubj, 10), idx: 0, pHp: 100, eHp: 100, xp: 0, ok: 0, attempted: 0, locked: false };
+  switchView("view-boss");
+  document.getElementById("boss-pname").textContent = profile.name;
+  document.getElementById("boss-ename").textContent = subjObj.boss;
+  document.getElementById("boss-emoji").textContent = subjObj.emoji;
+  loadBossTurn();
+}
+
+function updateBossHUD() {
+  document.getElementById("hp-p-bar").style.width = `${boss.pHp}%`;
+  document.getElementById("hp-p-txt").textContent = boss.pHp;
+  document.getElementById("hp-e-bar").style.width = `${boss.eHp}%`;
+  document.getElementById("hp-e-txt").textContent = boss.eHp;
+  document.getElementById("boss-xp").textContent = boss.xp;
+  document.getElementById("boss-rnd").textContent = Math.min(boss.idx + 1, boss.deck.length);
+}
+
+function loadBossTurn() {
+  if (!gameActive) return;
+  if (boss.pHp <= 0 || boss.eHp <= 0 || boss.idx >= boss.deck.length) {
+    const acc = boss.attempted > 0 ? Math.round((boss.ok / boss.attempted) * 100) : 0;
+    const bonus = boss.eHp <= 0 ? 50 : 0;
+    endGame("Board Boss Battle", boss.xp + bonus, acc, boss.ok, boss.attempted);
+    return;
+  }
+
+  boss.locked = false;
+  const item = boss.deck[boss.idx];
+  document.getElementById("boss-tag").textContent = item.tag || currentCh.title;
+  document.getElementById("boss-q").innerHTML = item.q;
+
+  const optsEl = document.getElementById("boss-opts");
+  optsEl.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  shuffle(item.opts).forEach((opt, i) => {
+    const b = document.createElement("button");
+    b.className = "opt-btn left-align";
+    b.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+    b.onclick = () => strikeBoss(opt, b);
+    optsEl.appendChild(b);
+  });
+
+  updateBossHUD();
+}
+
+function strikeBoss(chosen, btn) {
+  if (!gameActive || boss.locked) return;
+  boss.locked = true;
+  boss.attempted++;
+
+  const item = boss.deck[boss.idx];
+  const log = document.getElementById("boss-log");
+
+  if (chosen === item.ans) {
+    playTone("ok");
+    const dmg = boss.idx === boss.deck.length - 1 ? boss.eHp : 15;
+    boss.eHp = Math.max(0, boss.eHp - dmg);
+    boss.xp += 20;
+    boss.ok++;
+    btn.classList.add("opt-ok");
+    document.getElementById("f-enemy").classList.add("shake");
+    log.innerHTML = `<strong style="color:#6ee7b7;">⚡ CRITICAL HIT (-${dmg} HP)!</strong> ${item.exp}`;
+    setTimeout(() => document.getElementById("f-enemy").classList.remove("shake"), 320);
+  } else {
+    playTone("bad");
+    boss.pHp = Math.max(0, boss.pHp - 20);
+    sessionMistakes.push({ q: item.q, ans: item.ans, exp: item.exp });
+    btn.classList.add("opt-bad");
+    document.getElementById("f-player").classList.add("shake");
+    log.innerHTML = `<strong style="color:#fda4af;">💥 COUNTER! Ans: ${item.ans}.</strong> ${item.exp}`;
+    setTimeout(() => document.getElementById("f-player").classList.remove("shake"), 320);
+  }
+
+  updateBossHUD();
+  setTimeout(() => {
+    if (!gameActive) return;
+    boss.idx++;
+    loadBossTurn();
+  }, 1450);
+}
+
+/* =========================================================================
+   10. GAME MODE 3: 60s RAPID SWIPE
+   ========================================================================= */
+let swp = { cards: [], idx: 0, sec: 60, streak: 0, xp: 0, ok: 0, attempted: 0, timer: null, locked: false };
+
+function startSwipeGame() {
+  const deck = buildDeck(profile.cls, currentSubj, 15);
+  const cards = deck.map(it => {
+    if (it.tf && it.tf.length === 2) return { text: it.tf[0], isTrue: it.tf[1], exp: it.exp, tag: it.tag || currentCh.title };
+    const makeT = Math.random() > 0.45;
+    if (makeT) return { text: `${it.q} → <strong>${it.ans}</strong>`, isTrue: true, exp: it.exp, tag: it.tag || currentCh.title };
+    const wrong = it.opts.find(o => o !== it.ans) || "None";
+    return { text: `${it.q} → <strong>${wrong}</strong>`, isTrue: false, exp: `Correct: ${it.ans}. ${it.exp}`, tag: it.tag || currentCh.title };
+  });
+
+  swp = { cards, idx: 0, sec: 60, streak: 0, xp: 0, ok: 0, attempted: 0, timer: null, locked: false };
+  switchView("view-swipe");
+  loadSwipeCard();
+  bindSwipeTouch();
+
+  swp.timer = setInterval(() => {
+    if (!gameActive) { clearInterval(swp.timer); return; }
+    swp.sec--;
+    document.getElementById("swp-time").textContent = swp.sec;
+    if (swp.sec <= 0) {
+      clearInterval(swp.timer);
+      const acc = swp.attempted > 0 ? Math.round((swp.ok / swp.attempted) * 100) : 0;
+      endGame("60s Rapid Swipe", swp.xp, acc, swp.ok, swp.attempted);
+    }
+  }, 1000);
+}
+
+function loadSwipeCard() {
+  if (!gameActive) return;
+  if (swp.idx >= swp.cards.length || swp.sec <= 0) {
+    clearInterval(swp.timer);
+    const acc = swp.attempted > 0 ? Math.round((swp.ok / swp.attempted) * 100) : 0;
+    endGame("60s Rapid Swipe", swp.xp, acc, swp.ok, swp.attempted);
+    return;
+  }
+
+  swp.locked = false;
+  const c = swp.cards[swp.idx];
+  const cardEl = document.getElementById("swp-card");
+  cardEl.style.transform = "translateX(0) rotate(0deg)";
+  cardEl.style.opacity = "1";
+  document.getElementById("swp-tag").textContent = c.tag;
+  document.getElementById("swp-text").innerHTML = c.text;
+  document.getElementById("swp-streak").textContent = swp.streak;
+  document.getElementById("swp-xp").textContent = swp.xp;
+}
+
+function answerSwipe(saidTrue) {
+  if (!gameActive || swp.locked) return;
+  swp.locked = true;
+  swp.attempted++;
+
+  const c = swp.cards[swp.idx];
+  const cardEl = document.getElementById("swp-card");
+  const infoEl = document.getElementById("swp-info");
+  const isRight = saidTrue === c.isTrue;
+
+  cardEl.style.transform = `translateX(${saidTrue ? 110 : -110}px) rotate(${saidTrue ? 10 : -10}deg)`;
+  cardEl.style.opacity = "0.35";
+
+  if (isRight) {
+    playTone("ok");
+    swp.streak++;
+    swp.ok++;
+    swp.xp += 15 + (swp.streak >= 3 ? 5 : 0);
+    infoEl.style.color = "#6ee7b7";
+    infoEl.innerHTML = `✅ ${c.exp}`;
+  } else {
+    playTone("bad");
+    swp.streak = 0;
+    sessionMistakes.push({ q: c.text, ans: c.isTrue ? "TRUE" : "FALSE", exp: c.exp });
+    infoEl.style.color = "#fda4af";
+    infoEl.innerHTML = `❌ ${c.exp}`;
+  }
+
+  document.getElementById("swp-streak").textContent = swp.streak;
+  document.getElementById("swp-xp").textContent = swp.xp;
+
+  setTimeout(() => {
+    if (!gameActive) return;
+    swp.idx++;
+    loadSwipeCard();
+  }, 620);
+}
+
+function bindSwipeTouch() {
+  const el = document.getElementById("swp-card");
+  let sx = 0;
+  el.ontouchstart = e => { if (!swp.locked) sx = e.touches[0].clientX; };
+  el.ontouchmove = e => {
+    if (swp.locked) return;
+    const dx = e.touches[0].clientX - sx;
+    el.style.transform = `translateX(${dx * 0.5}px) rotate(${dx * 0.04}deg)`;
+  };
+  el.ontouchend = e => {
+    if (swp.locked) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    if (dx > 50) answerSwipe(true);
+    else if (dx < -50) answerSwipe(false);
+    else el.style.transform = "translateX(0) rotate(0deg)";
+  };
+}
+
+function stopAllGameLoops() {
+  cancelAnimationFrame(snp.raf);
+  clearInterval(swp.timer);
+}
+
+/* =========================================================================
+   11. SINGLE-SUBMISSION ENDGAME & GOOGLE FORM AUTO-SYNC
+   ========================================================================= */
+function endGame(modeTitle, finalScore, accuracyPct, solvedCount, questionsAnswered) {
+  /* Guard 1: Prevent duplicate endGame() triggers */
+  if (!gameActive) return;
+  gameActive = false;
+  stopAllGameLoops();
+  playTone("win");
+
+  const starsEarned = accuracyPct >= 85 ? 3 : (accuracyPct >= 60 ? 2 : 1);
+  if (questionsAnswered >= 1) {
+    if (!profile.stars) profile.stars = {};
+    profile.stars[currentCh.id] = Math.max(profile.stars[currentCh.id] || 0, starsEarned);
+    profile.xp += finalScore;
+    profile.solved += solvedCount;
+    saveProfile();
+  }
+
+  const cLabel = CLASS_LABELS[profile.cls] || "Class 10";
+  const subjLabel = SYLLABUS[profile.cls][currentSubj].label;
+  const chapLabel = `Ch ${currentCh.num}: ${currentCh.title}`;
+  const formattedRoll = `[${cLabel}] ${profile.roll}`;
+
+  lastShareSummary = {
+    studentName: profile.name,
+    formattedRoll,
+    subject: subjLabel,
+    chapter: chapLabel,
+    mode: modeTitle,
+    score: finalScore,
+    accuracy: `${accuracyPct}%`,
+    stars: "⭐".repeat(starsEarned),
+    rank: getRankTitle(profile.xp)
+  };
+
+  document.getElementById("res-title").textContent = accuracyPct >= 60 ? "CHAPTER MASTERED!" : "SESSION COMPLETE!";
+  document.getElementById("res-sub").textContent = `${cLabel} • ${subjLabel} • ${chapLabel}`;
+  document.getElementById("res-stars").textContent = "⭐".repeat(starsEarned) + "☆".repeat(3 - starsEarned);
+  document.getElementById("res-xp").textContent = `+${finalScore}`;
+  document.getElementById("res-acc").textContent = `${accuracyPct}%`;
+  document.getElementById("res-rank").textContent = lastShareSummary.rank;
+  document.getElementById("wa-copied").classList.add("hidden");
+
+  /* Mistakes Revision List */
+  const mCard = document.getElementById("mistakes-card");
+  const mList = document.getElementById("mistakes-list");
+  document.getElementById("mistakes-cnt").textContent = sessionMistakes.length;
+  if (sessionMistakes.length > 0) {
+    mCard.classList.remove("hidden");
+    mList.innerHTML = sessionMistakes.map(m => `
+      <div style="background:#060a14;border:1px solid var(--border);border-radius:11px;padding:9px;font-size:12px;">
+        <div style="color:#f8fafc;font-weight:700;">${m.q}</div>
+        <div style="color:#6ee7b7;font-weight:800;margin-top:3px;">✔ Answer: ${m.ans}</div>
+        <div style="color:var(--muted);font-size:11px;margin-top:2px;">${m.exp}</div>
+      </div>
+    `).join("");
+  } else {
+    mCard.classList.add("hidden");
+  }
+
+  switchView("view-result");
+
+  /* Guard 2 & 3: Zero-Attempt Guard + Single Submission Lock */
+  const syncBadge = document.getElementById("res-sync-badge");
+  if (questionsAnswered < 1) {
+    syncBadge.className = "sync-banner sync-skip";
+    syncBadge.textContent = "Not Synced (0 Questions Attempted)";
+    return;
+  }
+
+  if (hasSubmittedCurrentSession) return;
+  hasSubmittedCurrentSession = true;
+
+  syncBadge.className = "sync-banner sync-ok";
+  syncBadge.textContent = "⏳ Saving score to Teacher Sheet...";
+
+  const payload = new URLSearchParams();
+  payload.append(FORM_ENTRIES.name, profile.name);
+  payload.append(FORM_ENTRIES.roll, formattedRoll);
+  payload.append(FORM_ENTRIES.subject, subjLabel);
+  payload.append(FORM_ENTRIES.chapter, chapLabel);
+  payload.append(FORM_ENTRIES.mode, modeTitle);
+  payload.append(FORM_ENTRIES.score, String(finalScore));
+  payload.append(FORM_ENTRIES.accuracy, `${accuracyPct}%`);
+
+  /* Single clean fetch POST request only (no duplicate hidden form/iframe) */
+  fetch(GOOGLE_FORM_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: payload.toString()
+  })
+  .then(() => {
+    syncBadge.textContent = `✓ Score Saved to Teacher Sheet (${formattedRoll})`;
+  })
+  .catch(() => {
+    syncBadge.textContent = `✓ Score Logged Locally (${formattedRoll})`;
+  });
+}
+
+function copyWhatsAppScore() {
+  if (!lastShareSummary) return;
+  const msg =
+`🎓 *TIWARI CLASSES — NCERT Learning Arcade* 🚀
+🏫 *RK Patel Science School (Kadi, Gujarat)*
+
+👤 Student: *${lastShareSummary.studentName}* (${lastShareSummary.formattedRoll})
+📚 Subject: *${lastShareSummary.subject}*
+📘 Chapter: *${lastShareSummary.chapter}*
+🎮 Mode: *${lastShareSummary.mode}*
+⚡ Score: *+${lastShareSummary.score} XP* | Accuracy: *${lastShareSummary.accuracy}* (${lastShareSummary.stars})
+🏅 Rank: *${lastShareSummary.rank}* | Total XP: *${profile.xp}* 🔥`;
+
+  const ta = document.createElement("textarea");
+  ta.value = msg;
+  ta.style.position = "fixed";
+  ta.style.left = "-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    document.getElementById("wa-copied").classList.remove("hidden");
+    playTone("ok");
+  } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+/* =========================================================================
+   12. STARTUP
+   ========================================================================= */
+window.onload = function () {
+  loadProfile();
+  selectClass(profile.cls || "10");
+};
+</script>
+</body>
+</html>
