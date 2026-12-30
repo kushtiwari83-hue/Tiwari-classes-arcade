@@ -1,0 +1,47 @@
+name: Render HyperFrames Video
+
+on:
+  workflow_dispatch: # Isse aap mobile se button daba kar video render kar payenge
+    inputs:
+      fps:
+        description: 'Frames per second (e.g., 30 or 60)'
+        required: false
+        default: '30'
+      output_name:
+        description: 'Output MP4 file name'
+        required: false
+        default: 'video.mp4'
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js (v22+)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install HyperFrames & Playwright Chromium
+        run: |
+          npm install -g hyperframes
+          npx playwright install --with-deps chromium
+
+      - name: Render HTML to MP4
+        run: |
+          hyperframes render index.html --output "${{ github.event.inputs.output_name || 'video.mp4' }}" --fps "${{ github.event.inputs.fps || '30' }}"
+
+      - name: Upload Rendered Video
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-motion-video
+          path: ${{ github.event.inputs.output_name || 'video.mp4' }}
+          retention-days: 3
